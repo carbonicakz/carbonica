@@ -1,0 +1,52 @@
+{
+  "title": "ЗАЖИМ ДЛЯ ДЕНЕГ ИЗ КОВАНОГО КАРБОНА",
+  "category": "gifts",
+  "order": 6,
+  "price": 25000,
+  "images": [
+    "../../assets/products/zazhim-dlya-deneg-iz-kovanogo-karbona/01.jpg",
+    "../../assets/products/zazhim-dlya-deneg-iz-kovanogo-karbona/02.jpg",
+    "../../assets/products/zazhim-dlya-deneg-iz-kovanogo-karbona/03.jpg"
+  ],
+  "description": [
+    {
+      "text": "Зажим для денег из настоящего карбона, который Вам никогда не захочется убирать в карман."
+    },
+    {
+      "title": "Прочный и легкий"
+    },
+    {
+      "title": "Не теряет жесткости и силы сжатия"
+    },
+    {
+      "title": "Материал",
+      "text": "кованый карбон ручной работы."
+    },
+    {
+      "title": "Вес",
+      "text": "5 г."
+    }
+  ],
+  "options": [],
+  "variants": [],
+  "extras": [
+    {
+      "name": "Выбрать дизайн",
+      "values": [
+        {
+          "label": "Без печати",
+          "price": 0
+        },
+        {
+          "label": "Ультрафиолетовая печать (+3000 ₸)",
+          "price": 3000
+        },
+        {
+          "label": "Гальваническое золочение/серебрение (+6000 ₸)",
+          "price": 6000
+        }
+      ]
+    }
+  ],
+  "oldPath": "546145894992-zazhim-dlya-deneg-iz-kovanogo-karbona"
+}

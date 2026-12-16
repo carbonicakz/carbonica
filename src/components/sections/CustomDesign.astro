@@ -1,0 +1,134 @@
+---
+import { getEntry } from 'astro:content';
+import { url } from '../../lib/url';
+import SectionTitle from '../ui/SectionTitle.astro';
+import Button from '../ui/Button.astro';
+import PhoneField from '../ui/PhoneField.astro';
+import FormStatus from '../ui/FormStatus.astro';
+import Media from '../ui/Media.astro';
+
+const s = (await getEntry('home', 'custom'))!.data;
+const form = s.form;
+const { ui } = (await getEntry('site', 'main'))!.data;
+---
+
+<section class="section" id="custom">
+  <div class="container">
+    <SectionTitle>{s.title}</SectionTitle>
+    <div class="custom" data-reveal-stagger>
+      <div class="custom__card">
+        {s.text.map((p) => <p class="custom__lead">{p}</p>)}
+        {
+          form && (
+            <form class="form" data-order-form data-intro={ui.order.custom}>
+              {form.fields.map((f) =>
+                f.type === 'tel' ? (
+                  <PhoneField id={`custom-${f.name}`} name={f.name} label={ui.cart.phone} required={f.required} />
+                ) : (
+                <label class="form__field">
+                  <span class="visually-hidden">{f.label}</span>
+                  {f.type === 'textarea' ? (
+                    <textarea class="field" data-label={f.label} name={f.name} placeholder={f.label} rows="4" required={f.required} />
+                  ) : (
+                    <input
+                      class="field"
+                      data-label={f.label}
+                      type={f.type}
+                      name={f.name}
+                      placeholder={f.label}
+                      required={f.required}
+                      autocomplete="name"
+                    />
+                  )}
+                </label>
+                ),
+              )}
+              <Button type="submit">{form.submit}</Button>
+              <p class="form__consent">
+                {form.consent} <a href={url(form.consentLink.href)}>{form.consentLink.label}</a>
+              </p>
+              <FormStatus opened={form.sent} />
+            </form>
+          )
+        }
+      </div>
+      {
+        s.image && (
+          <div class="custom__media">
+            <Media src={s.image} alt={s.imageAlt} sizes="(min-width: 64em) 560px, 100vw" class="custom__img" />
+          </div>
+        )
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .custom {
+    display: grid;
+    gap: var(--space-sm);
+  }
+
+  .custom__card {
+    display: grid;
+    gap: var(--space-lg);
+    padding: var(--space-lg);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+  }
+
+  .custom__lead {
+    font-size: var(--fs-lg);
+  }
+
+  .form {
+    display: grid;
+    gap: var(--space-sm);
+  }
+
+  .form :global(.btn) {
+    width: 100%;
+  }
+
+  .form__consent {
+    font-size: var(--fs-sm);
+    text-align: center;
+    color: var(--color-text-muted);
+  }
+
+  .form__consent a {
+    color: var(--color-text);
+  }
+
+  .custom__media {
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border-radius: var(--radius-md);
+    background: var(--color-surface-2);
+  }
+
+  .custom__media :global(.custom__img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  @media (min-width: 48em) {
+    .custom {
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-md);
+    }
+
+    .custom__card {
+      padding: var(--space-xl);
+    }
+
+    .custom__media {
+      aspect-ratio: auto;
+    }
+  }
+</style>
+
+<script>
+  import '../../scripts/order-form';
+</script>

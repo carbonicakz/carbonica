@@ -1,0 +1,349 @@
+---
+import { getCollection, getEntry } from 'astro:content';
+import { getImage } from 'astro:assets';
+import Gallery from '../ui/Gallery.astro';
+import Button from '../ui/Button.astro';
+import Breadcrumbs from '../ui/Breadcrumbs.astro';
+import { formatPrice } from '../../lib/price';
+import { oneLine, productPath, sentenceCase, type Product } from '../../lib/products';
+import { url } from '../../lib/url';
+
+interface Props {
+  product: Product;
+}
+const { product } = Astro.props;
+const p = product.data;
+const { currency, ui } = (await getEntry('site', 'main'))!.data;
+const category = (await getEntry(p.category)).data;
+
+const thumbs = await Promise.all(p.images.map(async (src) => (await getImage({ src, width: 160 })).src));
+const textures = new Map(
+  await Promise.all(
+    (await getCollection('swatches')).map(async ({ id, data: { image } }) => {
+      const size = Math.min(image.width, image.height, 120);
+      return [id, (await getImage({ src: image, width: size, height: size, fit: 'cover' })).src] as const;
+    }),
+  ),
+);
+const first = p.variants[0] ?? { values: [], price: p.price, sku: p.sku, image: 0 };
+const data = {
+  id: product.id,
+  title: p.title,
+  href: url(productPath(product)),
+  price: p.price,
+  sku: p.sku,
+  skuLabel: ui.product.sku,
+  variants: p.variants,
+  thumbs,
+};
+---
+
+<section class="page">
+  <div class="container details" data-product>
+    <Breadcrumbs
+      items={[
+        { label: ui.home, href: '/' },
+        { label: oneLine(category.title), href: category.href },
+        { label: sentenceCase(p.title), href: productPath(product) },
+      ]}
+    />
+
+    <Gallery images={p.images} alt={p.title} labels={ui.product} />
+
+    <div class="details__info">
+      <h1>{p.title}</h1>
+      {p.note && <p class="details__muted">{p.note}</p>}
+      <p class="details__muted details__sku" hidden={!first.sku}>{ui.product.sku}: <span data-sku>{first.sku}</span></p>
+      <p class="details__price" data-price aria-live="polite">{formatPrice(first.price, currency)}</p>
+
+      <form class="details__form">
+        {
+          p.options.map((o, i) =>
+            o.values.some((v) => v.color) ? (
+              <fieldset class="swatches" data-option={o.name}>
+                <legend>
+                  {o.name}: <span data-value>{first.values[i]}</span>
+                </legend>
+                {o.values.map((v) => (
+                  <label title={v.value}>
+                    <input type="radio" name={`o${i}`} value={v.value} checked={v.value === first.values[i]} />
+                    <span class="swatches__tile" style={{ '--swatch': v.color }}>
+                      {textures.has(v.value) && <img src={textures.get(v.value)} alt="" width="40" height="40" />}
+                    </span>
+                    <span class="visually-hidden">{v.value}</span>
+                  </label>
+                ))}
+              </fieldset>
+            ) : (
+              <label class="details__select" data-option={o.name}>
+                <span>{o.name}</span>
+                <select class="field" name={`o${i}`}>
+                  {o.values.map((v) => <option selected={v.value === first.values[i]}>{v.value}</option>)}
+                </select>
+              </label>
+            ),
+          )
+        }
+        {
+          p.extras.map((e) => (
+            <label class="details__select" data-extra={e.name}>
+              <span>{e.name}</span>
+              <select class="field">
+                {e.values.map((v) => (
+                  <option value={v.label} data-price={v.price}>
+                    {v.label}
+                  </option>
+                ))}
+              </select>
+            </label>
+          ))
+        }
+        <Button type="submit" data-add={ui.product.add} data-added={ui.product.added} data-none={ui.product.unavailable}>
+          {ui.product.add}
+        </Button>
+      </form>
+
+      <div class="details__text">
+        {
+          p.description.map((d) => (
+            <div>
+              {d.title && <h2>{d.title}</h2>}
+              {d.text && <p>{d.text}</p>}
+            </div>
+          ))
+        }
+      </div>
+    </div>
+    <script type="application/json" data-json is:inline set:html={JSON.stringify(data).replaceAll('<', '\\u003c')} />
+  </div>
+</section>
+
+<style>
+  .details {
+    display: grid;
+    gap: var(--space-lg);
+  }
+
+  .details__muted {
+    font-size: var(--fs-sm);
+    color: var(--color-text-muted);
+  }
+
+  .details__info {
+    display: grid;
+    align-content: start;
+    gap: var(--space-md);
+    min-width: 0;
+  }
+
+  h1 {
+    font: 600 var(--fs-product) / 1.1 var(--font-heading);
+    text-transform: uppercase;
+  }
+
+  .details__sku[hidden] {
+    display: none;
+  }
+
+  .details__price {
+    font-size: var(--fs-h3);
+    font-weight: 600;
+  }
+
+  .details__form {
+    display: grid;
+    gap: var(--space-lg);
+    margin-block: var(--space-xs) var(--space-md);
+  }
+
+  .details__form :global(.btn) {
+    width: 100%;
+  }
+
+  .details__select {
+    display: grid;
+    gap: var(--space-xs);
+  }
+
+  .details__select > span,
+  .swatches legend {
+    padding: 0;
+    font-size: var(--fs-sm);
+    color: var(--color-text-muted);
+  }
+
+  .swatches legend span {
+    color: var(--color-text);
+  }
+
+  .details__select .field {
+    appearance: none;
+    padding-right: var(--space-xl);
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.6'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
+      no-repeat right var(--space-md) center / 1.25rem;
+    text-overflow: ellipsis;
+    cursor: pointer;
+  }
+
+  .swatches {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .swatches legend {
+    margin-bottom: var(--space-xs);
+  }
+
+  .swatches label {
+    position: relative;
+    cursor: pointer;
+  }
+
+  .swatches input {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  .swatches__tile {
+    display: block;
+    width: 2.5rem;
+    height: 2.5rem;
+    overflow: hidden;
+    border-radius: var(--radius-sm);
+    background: var(--swatch, var(--color-surface-2));
+    box-shadow: 0 0 0 1px var(--color-line);
+    transition: box-shadow var(--transition);
+  }
+
+  .swatches__tile img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .swatches input:checked + .swatches__tile {
+    box-shadow:
+      0 0 0 2px var(--color-bg),
+      0 0 0 4px var(--color-text);
+  }
+
+  .swatches input:focus-visible + .swatches__tile {
+    outline: 2px solid var(--color-accent-hover);
+    outline-offset: 4px;
+  }
+
+  .details__text {
+    display: grid;
+    gap: var(--space-md);
+    padding-top: var(--space-lg);
+    border-top: 1px solid var(--color-line);
+  }
+
+  .details__text h2 {
+    font: 600 var(--fs-base) / 1.4 var(--font-body);
+  }
+
+  .details__text p {
+    white-space: pre-line;
+    color: var(--color-text-muted);
+  }
+
+  @media (min-width: 64em) {
+    .details {
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-lg) var(--space-xl);
+      align-items: start;
+    }
+
+    .details :global(.crumbs) {
+      grid-column: 1 / -1;
+    }
+
+    .details :global(.gallery) {
+      position: sticky;
+      top: calc(var(--header-h) + var(--space-xl));
+    }
+  }
+</style>
+
+<script>
+  import { addItem } from '../../scripts/cart';
+  import { formatPrice } from '../../lib/price';
+
+  const root = document.querySelector<HTMLElement>('[data-product]')!;
+  const data = JSON.parse(root.querySelector('[data-json]')!.textContent!);
+  const form = root.querySelector('form')!;
+  const button = form.querySelector<HTMLButtonElement>('[data-add]')!;
+  const label = button.querySelector('span')!;
+  const gallery = root.querySelector('[data-gallery]')!;
+
+  const options = () =>
+    [...form.querySelectorAll<HTMLElement>('[data-option]')].map((el) => ({
+      el,
+      name: el.dataset.option!,
+      value: el.querySelector<HTMLInputElement | HTMLSelectElement>('input:checked, select')!.value,
+    }));
+  const extras = () =>
+    [...form.querySelectorAll<HTMLElement>('[data-extra]')].map((el) => {
+      const select = el.querySelector('select')!;
+      return { name: el.dataset.extra!, value: select.value, price: Number(select.selectedOptions[0].dataset.price), index: select.selectedIndex };
+    });
+
+  function current() {
+    const values = options().map((o) => o.value);
+    const variant = data.variants.length
+      ? data.variants.find((v: any) => v.values.every((x: string, i: number) => x === values[i]))
+      : { price: data.price, sku: data.sku, image: 0 };
+    return variant && { ...variant, price: variant.price + extras().reduce((sum, e) => sum + e.price, 0) };
+  }
+
+  let shown = data.variants.length ? current()?.image : 0;
+  let timer = 0;
+
+  function update() {
+    const variant = current();
+    options().forEach((o) => {
+      const value = o.el.querySelector('[data-value]');
+      if (value) value.textContent = o.value;
+    });
+    clearTimeout(timer);
+    button.disabled = !variant;
+    label.textContent = variant ? button.dataset.add! : button.dataset.none!;
+    if (!variant) return;
+    root.querySelector('[data-price]')!.textContent = formatPrice(variant.price, document.body.dataset.currency);
+    root.querySelector<HTMLElement>('.details__sku')!.hidden = !variant.sku;
+    root.querySelector('[data-sku]')!.textContent = variant.sku ?? '';
+    if (variant.image !== shown) {
+      shown = variant.image;
+      gallery.dispatchEvent(new CustomEvent('gallery:go', { detail: shown }));
+    }
+  }
+
+  form.addEventListener('change', update);
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const variant = current();
+    if (!variant) return;
+    const details = [...options(), ...extras()].map((o) => `${o.name}: ${o.value}`);
+    addItem({
+      key: [data.id, ...details].join('|'),
+      title: data.title,
+      details: variant.sku ? [...details, `${data.skuLabel}: ${variant.sku}`] : details,
+      price: variant.price,
+      image: data.thumbs[variant.image],
+      href: data.href,
+    });
+    label.textContent = button.dataset.added!;
+    timer = window.setTimeout(() => (label.textContent = button.dataset.add!), 2000);
+  });
+
+  // Браузер міг відновити вибір після «Назад»
+  window.addEventListener('pageshow', update);
+</script>

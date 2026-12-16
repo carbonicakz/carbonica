@@ -1,0 +1,89 @@
+---
+import { getEntry } from 'astro:content';
+import SectionTitle from '../ui/SectionTitle.astro';
+import Button from '../ui/Button.astro';
+import Media from '../ui/Media.astro';
+
+const s = (await getEntry('home', 'technology'))!.data;
+---
+
+<section class="section">
+  <div class="container">
+    <SectionTitle align="end">{s.title}</SectionTitle>
+    <div class="tech" data-reveal-stagger>
+      {
+        s.image && (
+          <div class="tech__media">
+            <Media src={s.image} alt={s.imageAlt} sizes="(min-width: 64em) 560px, 100vw" class="tech__img" />
+          </div>
+        )
+      }
+      <div class="tech__body">
+        {s.text.map((p) => <p>{p}</p>)}
+        {
+          s.cta && (
+            <Button href={s.cta.href} variant="outline" arrow>
+              {s.cta.label}
+            </Button>
+          )
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .tech {
+    display: grid;
+    gap: var(--space-sm);
+  }
+
+  .tech__media {
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border-radius: var(--radius-md);
+    background: var(--color-surface-2);
+  }
+
+  .tech__media :global(.tech__img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .tech__body {
+    display: grid;
+    align-content: center;
+    justify-items: start;
+    gap: var(--space-md);
+    padding: var(--space-lg);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+    color: var(--color-text-muted);
+  }
+
+  .tech__body p:first-child {
+    font-size: var(--fs-lg);
+    color: var(--color-text);
+  }
+
+  .tech__body :global(.btn) {
+    margin-top: var(--space-sm);
+  }
+
+  @media (min-width: 48em) {
+    .tech {
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-md);
+    }
+
+    .tech__media {
+      aspect-ratio: auto;
+      min-height: 22rem;
+    }
+
+    .tech__body {
+      padding: var(--space-xl);
+    }
+  }
+</style>

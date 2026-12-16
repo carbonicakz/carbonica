@@ -1,0 +1,41 @@
+---
+interface Props {
+  align?: 'start' | 'end';
+  line?: boolean;
+  as?: 'h1' | 'h2';
+}
+const { align = 'start', line = true, as: Tag = 'h2' } = Astro.props;
+---
+
+<div class:list={['title', `title--${align}`]} data-reveal>
+  <Tag class="title__text"><slot /></Tag>
+  {line && <span class="title__line" aria-hidden="true" />}
+</div>
+
+<style>
+  .title {
+    display: flex;
+    align-items: center;
+    gap: var(--space-lg);
+    margin-bottom: var(--space-xl);
+  }
+
+  @media (min-width: 48em) {
+    .title--end {
+      flex-direction: row-reverse;
+    }
+  }
+
+  .title__text {
+    font: 600 var(--fs-h2) / 1.05 var(--font-heading);
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+  }
+
+  .title__line {
+    flex: 1;
+    min-width: var(--space-xl);
+    height: 1px;
+    background: var(--color-line);
+  }
+</style>

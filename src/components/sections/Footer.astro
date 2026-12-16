@@ -1,0 +1,172 @@
+---
+import { getEntry } from 'astro:content';
+import { url } from '../../lib/url';
+import logo from '../../assets/brand/logo-full.svg';
+import SocialIcon from '../ui/SocialIcon.astro';
+
+const site = (await getEntry('site', 'main'))!.data;
+---
+
+<footer class="section footer">
+  <div class="container footer__box" data-reveal>
+    <div class="footer__brand">
+      <img src={logo.src} alt={site.name} width="200" height="34" />
+      <p class="footer__copy">{site.copyright}</p>
+    </div>
+
+    <nav aria-label="Навигация">
+      <h2 class="footer__head">Навигация</h2>
+      <ul>{site.nav.map((l) => <li><a href={url(l.href)}>{l.label}</a></li>)}</ul>
+    </nav>
+
+    <nav aria-label="Каталог">
+      <h2 class="footer__head">Каталог</h2>
+      <ul>{site.catalog.map((l) => <li><a href={url(l.href)}>{l.label}</a></li>)}</ul>
+    </nav>
+
+    <div class="footer__contacts">
+      <h2 class="footer__head">Контакты</h2>
+      <a class="footer__phone" href={site.phone.href}>{site.phone.label}</a>
+      <p class="footer__note">{site.phoneNote}</p>
+      <ul class="footer__socials">
+        {
+          site.socials.map((s) => (
+            <li>
+              <a href={s.href} aria-label={s.label} target="_blank" rel="noopener">
+                <SocialIcon icon={s.icon} />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    padding-bottom: var(--space-lg);
+  }
+
+  .footer__box {
+    display: grid;
+    gap: var(--space-xl);
+    padding: var(--space-lg);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+  }
+
+  .footer__brand {
+    display: grid;
+    align-content: space-between;
+    gap: var(--space-lg);
+  }
+
+  .footer__brand img {
+    width: 12rem;
+    height: auto;
+  }
+
+  .footer__copy,
+  .footer__note {
+    font-size: var(--fs-sm);
+    color: var(--color-text-muted);
+  }
+
+  .footer__head {
+    margin-bottom: var(--space-sm);
+    font: 700 var(--fs-h3) / 1.1 var(--font-heading);
+    text-transform: uppercase;
+  }
+
+  ul {
+    display: grid;
+    gap: var(--space-xs);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  nav a {
+    font-size: var(--fs-sm);
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--color-text-muted);
+    transition: color var(--transition);
+  }
+
+  nav a:hover {
+    color: var(--color-text);
+  }
+
+  .footer__phone {
+    position: relative;
+    display: inline-block;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .footer__phone::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    height: 2px;
+    background: var(--color-accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--transition);
+  }
+
+  .footer__phone:hover::after,
+  .footer__phone:focus-visible::after {
+    transform: scaleX(1);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .footer__phone::after {
+      transition: none;
+    }
+  }
+
+  .footer__socials {
+    display: flex;
+    gap: var(--space-xs);
+    margin-top: var(--space-md);
+  }
+
+  .footer__socials a {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 1px solid var(--color-line);
+    border-radius: 50%;
+    color: var(--color-text-muted);
+    transition:
+      color var(--transition),
+      border-color var(--transition);
+  }
+
+  .footer__socials a:hover {
+    color: var(--color-text);
+    border-color: var(--color-text);
+  }
+
+  .footer__socials :global(svg) {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
+  @media (min-width: 40em) {
+    .footer__box {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 64em) {
+    .footer__box {
+      grid-template-columns: 1.4fr 1fr 1fr 1fr;
+      padding: var(--space-xl);
+    }
+  }
+</style>

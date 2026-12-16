@@ -1,0 +1,102 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import SectionTitle from '../ui/SectionTitle.astro';
+import Media from '../ui/Media.astro';
+
+type Props = Pick<CollectionEntry<'pages'>['data'], 'title' | 'heading' | 'text' | 'image' | 'imageAlt' | 'imagePosition' | 'fullscreen'>;
+const { title, heading = title, text, image, imageAlt, imagePosition, fullscreen } = Astro.props;
+---
+
+{
+  fullscreen && image ? (
+    <section class="cover" style={{ '--focus': imagePosition }}>
+      <Media src={image} alt={imageAlt} class="cover__bg" eager />
+      <div class="container cover__inner" data-reveal>
+        <h1>{heading}</h1>
+        {text.map((t) => (
+          <p>{t}</p>
+        ))}
+      </div>
+    </section>
+  ) : (
+    <section class="page">
+      <div class="container">
+        <SectionTitle as="h1">{heading}</SectionTitle>
+        {image && (
+          <div class="intro__media" data-reveal>
+            <Media src={image} alt={imageAlt} sizes="(min-width: 75em) 1160px, 100vw" eager />
+          </div>
+        )}
+        {text.map((t) => (
+          <p class="intro__text" data-reveal>
+            {t}
+          </p>
+        ))}
+      </div>
+    </section>
+  )
+}
+
+<style>
+  .cover {
+    position: relative;
+    display: grid;
+    align-items: end;
+    min-height: 100svh;
+    padding-block: calc(var(--header-h) + var(--space-2xl)) var(--space-2xl);
+    isolation: isolate;
+  }
+
+  .cover::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(180deg, transparent 30%, var(--color-bg));
+  }
+
+  .cover :global(.cover__bg) {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: var(--focus);
+  }
+
+  .cover__inner {
+    display: grid;
+    gap: var(--space-md);
+  }
+
+  .cover h1 {
+    max-width: 14ch;
+    margin-bottom: var(--space-sm);
+    font: 700 var(--fs-h1) / 0.95 var(--font-heading);
+    text-transform: uppercase;
+  }
+
+  .cover p {
+    max-width: 60ch;
+    font-size: var(--fs-lg);
+  }
+
+  .intro__media {
+    margin-bottom: var(--space-xl);
+    overflow: hidden;
+    border-radius: var(--radius-md);
+  }
+
+  .intro__media :global(img) {
+    width: 100%;
+    height: auto;
+    min-height: 16rem;
+    object-fit: cover;
+  }
+
+  .intro__text {
+    max-width: 70ch;
+    font-size: var(--fs-lg);
+  }
+</style>

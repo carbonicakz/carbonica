@@ -1,0 +1,35 @@
+{
+  "title": "КАРБОНОВАЯ МАСКА",
+  "category": "gifts",
+  "order": 1,
+  "price": 140000,
+  "images": [
+    "../../assets/products/karbonovaya-maska/01.jpg",
+    "../../assets/products/karbonovaya-maska/02.jpg",
+    "../../assets/products/karbonovaya-maska/03.jpg",
+    "../../assets/products/karbonovaya-maska/04.jpg",
+    "../../assets/products/karbonovaya-maska/05.jpg",
+    "../../assets/products/karbonovaya-maska/06.jpg"
+  ],
+  "description": [
+    {
+      "text": "Карбоновая маска ограниченного производства, доступна для заказа в классическом и кованом карбоне. Создана с учётом анатомических особенностей лица, что обеспечивает ей идеальное прилегание и комфорт при ношении. Маска оснащена удобными и регулируемыми креплениями, которые гарантируют надёжную фиксацию без лишнего давления."
+    },
+    {
+      "title": "Вес",
+      "text": "Вес: 430 г"
+    },
+    {
+      "title": "Размеры",
+      "text": "37см(В)*20см(Ш)*2мм(Т)"
+    },
+    {
+      "title": "Срок изготовления",
+      "text": "15−25 рабочих дней"
+    }
+  ],
+  "options": [],
+  "variants": [],
+  "extras": [],
+  "oldPath": "657640893972-karbonovaya-maska"
+}

@@ -1,0 +1,277 @@
+{
+  "title": "ЦЕЛЬНЫЙ ЧЕХОЛ ИЗ КОВАНОГО КАРБОНА SAMSUNG",
+  "category": "cases",
+  "order": 4,
+  "price": 65000,
+  "sku": "SKU0001-1",
+  "images": [
+    "../../assets/products/tselnyy-chehol-iz-kovanogo-karbona-samsung/01.jpg",
+    "../../assets/products/tselnyy-chehol-iz-kovanogo-karbona-samsung/02.jpg",
+    "../../assets/products/tselnyy-chehol-iz-kovanogo-karbona-samsung/03.jpg",
+    "../../assets/products/tselnyy-chehol-iz-kovanogo-karbona-samsung/04.jpg",
+    "../../assets/products/tselnyy-chehol-iz-kovanogo-karbona-samsung/05.jpg",
+    "../../assets/products/tselnyy-chehol-iz-kovanogo-karbona-samsung/06.jpg",
+    "../../assets/products/tselnyy-chehol-iz-kovanogo-karbona-samsung/07.jpg",
+    "../../assets/products/tselnyy-chehol-iz-kovanogo-karbona-samsung/08.jpg",
+    "../../assets/products/tselnyy-chehol-iz-kovanogo-karbona-samsung/09.jpg"
+  ],
+  "description": [
+    {
+      "text": "Роскошный ультра-тонкий чехол из кованого карбона ручной работы.\nТочная посадка и подгонка каждого элемента. Неощутимая толщина и вес.\nЧехол из кованого карбона – наш флагманский продукт, полностью ручной работы. Каждое вкрапление этого потрясающего узора выкладывается вручную специалистами Carbonica, создавая уникальный рисунок, который невозможно повторить ни в одном другом изделии. Уникальный аксессуар, разительно отличающийся от всех чехлов, что вы видели ранее."
+    },
+    {
+      "title": "Корпус",
+      "text": "100% кованый карбон ручной работы"
+    },
+    {
+      "title": "Покрытие",
+      "text": "автомобильный высокоглянцевый или матовый лак"
+    },
+    {
+      "title": "Толщина",
+      "text": "0,6 мм."
+    },
+    {
+      "title": "Вес",
+      "text": "17 г."
+    }
+  ],
+  "options": [
+    {
+      "name": "Цвет",
+      "values": [
+        {
+          "value": "Forged Clearcoat",
+          "color": "#1f1f1f"
+        },
+        {
+          "value": "Forged Condensed Copper",
+          "color": "#ff9900"
+        },
+        {
+          "value": "Forged Emerald Green",
+          "color": "#00b800"
+        },
+        {
+          "value": "Forged Pure Gold",
+          "color": "#877e00"
+        },
+        {
+          "value": "Forged Red Apple",
+          "color": "#ff0000"
+        },
+        {
+          "value": "Forged Navy Blue",
+          "color": "#0092c7"
+        },
+        {
+          "value": "Forged Jewel Blue",
+          "color": "#0077ff"
+        },
+        {
+          "value": "Forged Sapphire Blue",
+          "color": "#002ad1"
+        },
+        {
+          "value": "Forged Space Purple",
+          "color": "#9a00ab"
+        }
+      ]
+    },
+    {
+      "name": "Модель",
+      "values": [
+        {
+          "value": "S24 Ultra"
+        },
+        {
+          "value": "S25 Ultra"
+        }
+      ]
+    }
+  ],
+  "variants": [
+    {
+      "values": [
+        "Forged Clearcoat",
+        "S24 Ultra"
+      ],
+      "price": 65000,
+      "sku": "SKU0001-1",
+      "image": 0
+    },
+    {
+      "values": [
+        "Forged Clearcoat",
+        "S25 Ultra"
+      ],
+      "price": 65000,
+      "sku": "SKU0001-2",
+      "image": 0
+    },
+    {
+      "values": [
+        "Forged Condensed Copper",
+        "S24 Ultra"
+      ],
+      "price": 65000,
+      "sku": "SKU0001-7",
+      "image": 1
+    },
+    {
+      "values": [
+        "Forged Condensed Copper",
+        "S25 Ultra"
+      ],
+      "price": 65000,
+      "sku": "SKU0001-8",
+      "image": 1
+    },
+    {
+      "values": [
+        "Forged Emerald Green",
+        "S24 Ultra"
+      ],
+      "price": 65000,
+      "sku": "SKU0001-10-13",
+      "image": 2
+    },
+    {
+      "values": [
+        "Forged Emerald Green",
+        "S25 Ultra"
+      ],
+      "price": 65000,
+      "sku": "SKU0001-10-14",
+      "image": 2
+    },
+    {
+      "values": [
+        "Forged Pure Gold",
+        "S24 Ultra"
+      ],
+      "price": 65000,
+      "sku": "SKU0001-10-19",
+      "image": 5
+    },
+    {
+      "values": [
+        "Forged Pure Gold",
+        "S25 Ultra"
+      ],
+      "price": 65000,
+      "sku": "SKU0001-10-110",
+      "image": 5
+    },
+    {
+      "values": [
+        "Forged Red Apple",
+        "S24 Ultra"
+      ],
+      "price": 65000,
+      "sku": "SKU0001-10-110-25",
+      "image": 6
+    },
+    {
+      "values": [
+        "Forged Red Apple",
+        "S25 Ultra"
+      ],
+      "price": 65000,
+      "sku": "SKU0001-10-110-26",
+      "image": 6
+    },
+    {
+      "values": [
+        "Forged Navy Blue",
+        "S24 Ultra"
+      ],
+      "price": 65000,
+      "sku": "SKU0001-10-110-210-31",
+      "image": 4
+    },
+    {
+      "values": [
+        "Forged Navy Blue",
+        "S25 Ultra"
+      ],
+      "price": 65000,
+      "sku": "SKU0001-10-110-210-32",
+      "image": 4
+    },
+    {
+      "values": [
+        "Forged Jewel Blue",
+        "S24 Ultra"
+      ],
+      "price": 65000,
+      "sku": "SKU0001-10-110-210-37",
+      "image": 3
+    },
+    {
+      "values": [
+        "Forged Jewel Blue",
+        "S25 Ultra"
+      ],
+      "price": 65000,
+      "sku": "SKU0001-10-110-210-38",
+      "image": 3
+    },
+    {
+      "values": [
+        "Forged Sapphire Blue",
+        "S24 Ultra"
+      ],
+      "price": 65000,
+      "sku": "SKU0001-10-110-210-310-43",
+      "image": 7
+    },
+    {
+      "values": [
+        "Forged Sapphire Blue",
+        "S25 Ultra"
+      ],
+      "price": 65000,
+      "sku": "SKU0001-10-110-210-310-44",
+      "image": 7
+    },
+    {
+      "values": [
+        "Forged Space Purple",
+        "S24 Ultra"
+      ],
+      "price": 65000,
+      "sku": "SKU0001-10-110-210-310-49",
+      "image": 8
+    },
+    {
+      "values": [
+        "Forged Space Purple",
+        "S25 Ultra"
+      ],
+      "price": 65000,
+      "sku": "SKU0001-10-110-210-310-410",
+      "image": 8
+    }
+  ],
+  "extras": [
+    {
+      "name": "Выбрать дизайн",
+      "values": [
+        {
+          "label": "Без печати",
+          "price": 0
+        },
+        {
+          "label": "Ультрафиолетовая печать (+5000 ₸)",
+          "price": 5000
+        },
+        {
+          "label": "Гальваническое золочение/серебрение (+15 000 ₸)",
+          "price": 15000
+        }
+      ]
+    }
+  ],
+  "oldPath": "845324509742-tselnii-chehol-iz-kovanogo-karbona-samsu"
+}

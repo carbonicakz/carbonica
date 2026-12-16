@@ -1,0 +1,87 @@
+---
+import { url } from '../../lib/url';
+
+interface Props {
+  href?: string;
+  variant?: 'accent' | 'outline';
+  type?: 'button' | 'submit';
+  arrow?: boolean;
+  class?: string;
+  [attr: `data-${string}`]: unknown;
+}
+const { href, variant = 'accent', type = 'button', arrow = false, class: cls, ...rest } = Astro.props;
+const Tag = href ? 'a' : 'button';
+---
+
+<Tag href={href && url(href)} type={href ? undefined : type} class:list={['btn', `btn--${variant}`, cls]} {...rest}>
+  <span><slot /></span>
+  {arrow && (
+    <svg class="btn__arrow" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M5 12h14M13 6l6 6-6 6" />
+    </svg>
+  )}
+</Tag>
+
+<style>
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-sm);
+    min-height: 3.25rem;
+    padding: 0 var(--space-lg);
+    border: 1px solid transparent;
+    border-radius: var(--radius-pill);
+    font: 600 var(--fs-sm) / 1 var(--font-body);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--color-text);
+    cursor: pointer;
+    transition:
+      background-color var(--transition),
+      border-color var(--transition),
+      color var(--transition);
+  }
+
+  .btn--accent {
+    background: var(--color-accent);
+  }
+
+  .btn--accent:hover {
+    background: var(--color-accent-hover);
+  }
+
+  .btn--outline {
+    background: transparent;
+    border-color: var(--color-text);
+  }
+
+  .btn--outline:hover {
+    background: var(--color-text);
+    color: var(--color-bg);
+  }
+
+  .btn__arrow {
+    width: 1.125rem;
+    height: 1.125rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    transition: transform var(--transition);
+  }
+
+  .btn:disabled {
+    opacity: 0.5;
+    cursor: default;
+  }
+
+  .btn:hover .btn__arrow {
+    transform: translateX(0.25rem);
+  }
+
+  .btn:focus-visible {
+    outline: 2px solid var(--color-text);
+    outline-offset: 3px;
+  }
+</style>

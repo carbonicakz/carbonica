@@ -1,0 +1,38 @@
+---
+import { getEntry } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import Header from '../../../components/sections/Header.astro';
+import ProductDetails from '../../../components/sections/ProductDetails.astro';
+import ProductGrid from '../../../components/sections/ProductGrid.astro';
+import CustomDesign from '../../../components/sections/CustomDesign.astro';
+import Footer from '../../../components/sections/Footer.astro';
+import { getProducts, oneLine } from '../../../lib/products';
+
+export async function getStaticPaths() {
+  const all = await getProducts();
+  return all.map((product) => {
+    const same = all.filter((p) => p.data.category.id === product.data.category.id);
+    const i = same.indexOf(product);
+    const rest = all.filter((p) => !same.includes(p));
+    return {
+      params: { category: product.data.category.id, slug: product.id },
+      // Наступні товари категорії по колу, за потреби — з інших
+      props: { product, related: [...same.slice(i + 1), ...same.slice(0, i), ...rest].slice(0, 4) },
+    };
+  });
+}
+
+const { product, related } = Astro.props;
+const { ui } = (await getEntry('site', 'main'))!.data;
+const text = oneLine(product.data.description.map((d) => d.text ?? '').join(' ')).trim();
+---
+
+<Base title={product.data.title} description={text.slice(0, 160) || undefined} image={product.data.images[0]}>
+  <Header />
+  <main>
+    <ProductDetails product={product} />
+    <ProductGrid title={ui.product.related} products={related} />
+    <CustomDesign />
+  </main>
+  <Footer />
+</Base>

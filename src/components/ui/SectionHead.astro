@@ -1,0 +1,49 @@
+---
+// Заголовок секції нового дизайну: маленька мітка + великий заголовок
+interface Props {
+  eyebrow?: string;
+  index?: string;
+  class?: string;
+}
+const { eyebrow, index, class: cls } = Astro.props;
+---
+
+<div class:list={['head', cls]} data-reveal>
+  {
+    eyebrow && (
+      <p class="head__eyebrow">
+        {index && <span>{index}</span>}
+        {eyebrow}
+      </p>
+    )
+  }
+  <h2 class="head__title"><slot /></h2>
+</div>
+
+<style>
+  .head {
+    display: grid;
+    gap: var(--space-sm);
+    margin-bottom: var(--space-xl);
+  }
+
+  .head__eyebrow {
+    display: flex;
+    gap: var(--space-sm);
+    font-size: var(--fs-sm);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+  }
+
+  .head__eyebrow span {
+    color: var(--color-accent-hover);
+  }
+
+  .head__title {
+    max-width: 16ch;
+    font: 700 var(--fs-h1) / 0.9 var(--font-heading);
+    text-transform: uppercase;
+    letter-spacing: 0.005em;
+  }
+</style>

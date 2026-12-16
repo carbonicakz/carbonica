@@ -1,0 +1,168 @@
+{
+  "title": "КОРПУС ИЗ КАРБОНА ДЛЯ APPLE WATCH ULTRA",
+  "category": "cases",
+  "order": 8,
+  "price": 210000,
+  "sku": "SKU0001-10-110-210-310-410-53",
+  "images": [
+    "../../assets/products/korpus-iz-karbona-dlya-apple-watch-ultra/01.jpg",
+    "../../assets/products/korpus-iz-karbona-dlya-apple-watch-ultra/02.jpg",
+    "../../assets/products/korpus-iz-karbona-dlya-apple-watch-ultra/03.jpg",
+    "../../assets/products/korpus-iz-karbona-dlya-apple-watch-ultra/04.jpg",
+    "../../assets/products/korpus-iz-karbona-dlya-apple-watch-ultra/05.jpg",
+    "../../assets/products/korpus-iz-karbona-dlya-apple-watch-ultra/06.jpg",
+    "../../assets/products/korpus-iz-karbona-dlya-apple-watch-ultra/07.jpg",
+    "../../assets/products/korpus-iz-karbona-dlya-apple-watch-ultra/08.jpg",
+    "../../assets/products/korpus-iz-karbona-dlya-apple-watch-ultra/09.jpg"
+  ],
+  "description": [
+    {
+      "title": "СОЗДАННЫЙ БЫТЬ ЛУЧШИМ",
+      "text": "Мы создали роскошный корпус-чехол для Apple Watch Ultra — самой бескомпромиссной модели смарт-часов Apple. Дизайн кейса вдохновлен корпусами часов Richard Mille, позволяя не только воплотить уникальную эстетику форм, но и подарить возможность носить на руке произведение искусства из самого инновационного материала в мире — карбона."
+    },
+    {
+      "title": "Совместимость"
+    },
+    {
+      "title": "Apple Watch Ultra/Ultra2 — 49 мм"
+    },
+    {
+      "title": "Внимание! Apple Watch не входят в комплект поставки."
+    },
+    {
+      "title": "Корпус",
+      "text": "Карбон, нержавеющая сталь, ювелирные PVD покрытия"
+    },
+    {
+      "title": "Ремешок",
+      "text": "Гиппоалергенный силикон с раскладывающейся застежкой"
+    },
+    {
+      "title": "Размеры",
+      "text": "52.9 x 45.6 x 16.7 мм"
+    },
+    {
+      "title": "Вес",
+      "text": "55 г."
+    }
+  ],
+  "options": [
+    {
+      "name": "Цвет",
+      "values": [
+        {
+          "value": "White Steel",
+          "color": "#c7c7c7"
+        },
+        {
+          "value": "White Gold",
+          "color": "#cfcfae"
+        },
+        {
+          "value": "Frostbite",
+          "color": "#f0f0f0"
+        },
+        {
+          "value": "Orange Steel",
+          "color": "#d1bcb2"
+        },
+        {
+          "value": "Orange Gold",
+          "color": "#cfd1af"
+        },
+        {
+          "value": "Orange Black",
+          "color": "#4f462c"
+        },
+        {
+          "value": "Black Steel",
+          "color": "#45484d"
+        },
+        {
+          "value": "Black Gold",
+          "color": "#4c4d45"
+        },
+        {
+          "value": "Double Black",
+          "color": "#030e1c"
+        }
+      ]
+    }
+  ],
+  "variants": [
+    {
+      "values": [
+        "White Steel"
+      ],
+      "price": 210000,
+      "sku": "SKU0001-10-110-210-310-410-53",
+      "image": 0
+    },
+    {
+      "values": [
+        "White Gold"
+      ],
+      "price": 210000,
+      "sku": "SKU0001-10-110-210-310-410-54",
+      "image": 1
+    },
+    {
+      "values": [
+        "Frostbite"
+      ],
+      "price": 210000,
+      "sku": "SKU0001-10-110-210-310-410-55",
+      "image": 2
+    },
+    {
+      "values": [
+        "Orange Steel"
+      ],
+      "price": 210000,
+      "sku": "SKU0001-10-110-210-310-410-56",
+      "image": 3
+    },
+    {
+      "values": [
+        "Orange Gold"
+      ],
+      "price": 210000,
+      "sku": "SKU0001-10-110-210-310-410-57",
+      "image": 4
+    },
+    {
+      "values": [
+        "Orange Black"
+      ],
+      "price": 210000,
+      "sku": "SKU0001-10-110-210-310-410-58",
+      "image": 5
+    },
+    {
+      "values": [
+        "Black Steel"
+      ],
+      "price": 210000,
+      "sku": "SKU0001-10-110-210-310-410-510",
+      "image": 7
+    },
+    {
+      "values": [
+        "Black Gold"
+      ],
+      "price": 210000,
+      "sku": "SKU0001-10-110-210-310-410-510-9",
+      "image": 8
+    },
+    {
+      "values": [
+        "Double Black"
+      ],
+      "price": 210000,
+      "sku": "SKU0001-10-110-210-310-410-59",
+      "image": 6
+    }
+  ],
+  "extras": [],
+  "oldPath": "985956011292-korpus-iz-karbona-dlya-apple-watch-ultra"
+}

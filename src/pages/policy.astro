@@ -1,0 +1,18 @@
+---
+import { getEntry, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Header from '../components/sections/Header.astro';
+import Article from '../components/sections/Article.astro';
+import Footer from '../components/sections/Footer.astro';
+
+const policy = (await getEntry('legal', 'policy'))!;
+const { Content } = await render(policy);
+---
+
+<Base title={policy.data.title} description={policy.data.description}>
+  <Header />
+  <main>
+    <Article title={policy.data.title}><Content /></Article>
+  </main>
+  <Footer />
+</Base>

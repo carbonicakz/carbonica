@@ -1,0 +1,7 @@
+[
+  { "id": "cases", "title": "Карбоновые\nчехлы", "href": "/catalog/cases/", "icon": "../assets/icons/categories/cases.svg", "image": "../assets/categories/cases.webp", "order": 1 },
+  { "id": "auto", "title": "Аксессуары\nдля авто", "href": "/catalog/auto/", "icon": "../assets/icons/categories/auto.svg", "image": "../assets/categories/accessories.webp", "order": 2 },
+  { "id": "bags", "title": "Сумки\nи багаж", "href": "/catalog/bags/", "icon": "../assets/icons/categories/bags.svg", "image": "../assets/categories/bag.webp", "order": 3 },
+  { "id": "gifts", "title": "Премиум\nподарки", "href": "/catalog/gifts/", "icon": "../assets/icons/categories/gifts.svg", "image": "../assets/categories/gifts.webp", "order": 4 },
+  { "id": "office", "title": "Дом\nи офис", "href": "/catalog/office/", "icon": "../assets/icons/categories/office.svg", "image": "../assets/categories/office.webp", "order": 5 }
+]

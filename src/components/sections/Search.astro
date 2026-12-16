@@ -1,0 +1,140 @@
+---
+import { getEntry } from 'astro:content';
+import Dialog from '../ui/Dialog.astro';
+import { url } from '../../lib/url';
+
+const t = (await getEntry('site', 'main'))!.data.ui.search;
+---
+
+<Dialog name="search" title={t.title}>
+  <div class="search" data-search={url('/search.json')} data-empty={t.empty} data-error={t.error}>
+    <label>
+      <span class="visually-hidden">{t.title}</span>
+      <input class="field" type="search" placeholder={t.placeholder} autocomplete="off" autofocus />
+    </label>
+    <p class="search__note" role="status"></p>
+    <ul class="search__list"></ul>
+    <template>
+      <li>
+        <a class="hit">
+          <img alt="" width="64" height="64" loading="lazy" />
+          <span><strong></strong><small></small></span>
+          <span class="hit__price"></span>
+        </a>
+      </li>
+    </template>
+  </div>
+</Dialog>
+
+<style>
+  .search {
+    display: grid;
+    gap: var(--space-md);
+  }
+
+  .search__note:empty {
+    display: none;
+  }
+
+  .search__note,
+  .hit small {
+    font-size: var(--fs-sm);
+    color: var(--color-text-muted);
+  }
+
+  .search__list {
+    display: grid;
+    gap: var(--space-xs);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .hit {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: var(--space-md);
+    padding: var(--space-xs);
+    border-radius: var(--radius-sm);
+    text-decoration: none;
+    transition: background-color var(--transition);
+  }
+
+  .hit:hover,
+  .hit:focus-visible {
+    background: var(--color-surface-2);
+  }
+
+  .hit img {
+    width: 4rem;
+    height: 4rem;
+    object-fit: cover;
+    border-radius: var(--radius-sm);
+    background: var(--color-light);
+  }
+
+  .hit strong,
+  .hit small {
+    display: block;
+  }
+
+  .hit__price {
+    white-space: nowrap;
+  }
+</style>
+
+<script>
+  interface Hit {
+    title: string;
+    category: string;
+    price: string;
+    href: string;
+    image: string;
+  }
+
+  const root = document.querySelector<HTMLElement>('[data-search]')!;
+  const input = root.querySelector('input')!;
+  const note = root.querySelector<HTMLElement>('[role="status"]')!;
+  const list = root.querySelector('ul')!;
+  const tpl = root.querySelector('template')!;
+  const norm = (s: string) => s.toLowerCase().replaceAll('ё', 'е');
+  let items: Promise<Hit[]> | undefined;
+
+  const load = () =>
+    (items ??= fetch(root.dataset.search!).then((r) => {
+      if (!r.ok) throw new Error(String(r.status));
+      return r.json();
+    }));
+
+  async function search() {
+    const query = input.value;
+    const words = norm(query).split(/\s+/).filter(Boolean);
+    let found: Hit[] = [];
+    let message = '';
+    if (words.length) {
+      try {
+        found = (await load()).filter((i) => words.every((w) => norm(`${i.title} ${i.category}`).includes(w)));
+        if (!found.length) message = root.dataset.empty!;
+      } catch {
+        items = undefined;
+        message = root.dataset.error!;
+      }
+    }
+    if (query !== input.value) return; // поки вантажилось, запит змінили
+    note.textContent = message;
+    list.replaceChildren(
+      ...found.map((i) => {
+        const row = tpl.content.cloneNode(true) as DocumentFragment;
+        row.querySelector('a')!.href = i.href;
+        row.querySelector('img')!.src = i.image;
+        row.querySelector('strong')!.textContent = i.title;
+        row.querySelector('small')!.textContent = i.category;
+        row.querySelector('.hit__price')!.textContent = i.price;
+        return row;
+      }),
+    );
+  }
+
+  input.addEventListener('input', search);
+</script>

@@ -1,0 +1,36 @@
+---
+// Приховане поле-пастка для ботів і повідомлення про стан відправки
+import { getEntry } from 'astro:content';
+
+interface Props {
+  opened: string; // текст, коли заявка відкрита у WhatsApp
+}
+const t = (await getEntry('site', 'main'))!.data.ui.order;
+---
+
+<div class="trap" aria-hidden="true">
+  <input type="text" name="website" tabindex="-1" autocomplete="off" />
+</div>
+<p
+  class="status"
+  role="status"
+  data-status
+  data-opened={Astro.props.opened}
+  data-sending={t.sending}
+  data-error={t.error}
+  hidden
+>
+  <span></span>{' '}
+  <a target="_blank" rel="noopener" hidden>{t.fallback}</a>
+</p>
+
+<style>
+  .trap {
+    position: absolute;
+    left: -9999px;
+  }
+
+  .status {
+    text-align: center;
+  }
+</style>

@@ -1,0 +1,26 @@
+---
+// Зображення з контенту: локальне (через astro:assets) або зовнішнє посилання
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  src: ImageMetadata | string;
+  alt: string;
+  sizes?: string;
+  eager?: boolean;
+  class?: string;
+}
+const { src, alt, sizes = '100vw', eager = false, class: cls } = Astro.props;
+const widths =
+  typeof src === 'string'
+    ? []
+    : [...[320, 640, 960, 1280].filter((w) => w < src.width), Math.min(src.width, 1680)];
+---
+
+{
+  typeof src === 'string' ? (
+    <img src={src} alt={alt} loading="lazy" decoding="async" class={cls} />
+  ) : (
+    <Image src={src} alt={alt} sizes={sizes} widths={widths} priority={eager} class={cls} />
+  )
+}

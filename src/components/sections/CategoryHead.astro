@@ -1,0 +1,70 @@
+---
+import SectionTitle from '../ui/SectionTitle.astro';
+import { getCategories, oneLine } from '../../lib/products';
+import { url } from '../../lib/url';
+
+interface Props {
+  current: string;
+}
+const { current } = Astro.props;
+const categories = await getCategories();
+const title = oneLine(categories.find((c) => c.id === current)!.data.title);
+---
+
+<section class="page">
+  <div class="container">
+    <SectionTitle as="h1">{title}</SectionTitle>
+    <ul class="tabs">
+      {
+        categories.map((c) => (
+          <li>
+            <a href={url(c.data.href)} aria-current={c.id === current ? 'page' : undefined}>
+              {oneLine(c.data.title)}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .tabs {
+    display: flex;
+    gap: var(--space-xs);
+    margin: 0 calc(-1 * var(--gutter)) var(--space-xl);
+    padding: 0 var(--gutter);
+    overflow-x: auto;
+    scrollbar-width: none;
+    list-style: none;
+  }
+
+  .tabs a {
+    display: block;
+    padding: var(--space-xs) var(--space-lg);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-pill);
+    font-size: var(--fs-sm);
+    white-space: nowrap;
+    text-decoration: none;
+    transition:
+      background-color var(--transition),
+      border-color var(--transition);
+  }
+
+  .tabs a:hover {
+    border-color: var(--color-text);
+  }
+
+  .tabs a[aria-current] {
+    border-color: var(--color-accent);
+    background: var(--color-accent);
+  }
+</style>
+
+<script>
+  // На мобільних активна вкладка може бути за краєм
+  const tab = document.querySelector<HTMLElement>('.tabs [aria-current]');
+  const tabs = tab?.closest<HTMLElement>('.tabs');
+  if (tab && tabs) tabs.scrollLeft = tab.offsetLeft - (tabs.clientWidth - tab.offsetWidth) / 2;
+</script>

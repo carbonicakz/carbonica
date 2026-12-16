@@ -1,0 +1,290 @@
+{
+  "title": "ЗАЩИТА НА КАМЕРУ ИЗ КОВАНОГО КАРБОНА",
+  "category": "cases",
+  "order": 12,
+  "price": 23000,
+  "images": [
+    "../../assets/products/zaschita-na-kameru-iz-kovanogo-karbona/01.png",
+    "../../assets/products/zaschita-na-kameru-iz-kovanogo-karbona/02.jpg",
+    "../../assets/products/zaschita-na-kameru-iz-kovanogo-karbona/03.jpg",
+    "../../assets/products/zaschita-na-kameru-iz-kovanogo-karbona/04.jpg",
+    "../../assets/products/zaschita-na-kameru-iz-kovanogo-karbona/05.jpg"
+  ],
+  "description": [
+    {
+      "text": "Минималистичная накладка с эстетичным карбоновым паттерном защищает линзы от царапин, пыли и отпечатков пальцев. Сочетается со всеми чехлами Carbonica, включая оригинальные аксессуары от Apple."
+    },
+    {
+      "title": "Корпус",
+      "text": "100% кованый карбон ручной работы"
+    },
+    {
+      "title": "Покрытие",
+      "text": "автомобильный высокоглянцевый или матовый лак"
+    }
+  ],
+  "options": [
+    {
+      "name": "Цвет",
+      "values": [
+        {
+          "value": "Forged Clearcoat",
+          "color": "#1f1f1f"
+        },
+        {
+          "value": "Forged Sapphire Blue",
+          "color": "#002ad1"
+        },
+        {
+          "value": "Forged Pure Gold",
+          "color": "#877e00"
+        },
+        {
+          "value": "Forged Space Purple",
+          "color": "#9a00ab"
+        }
+      ]
+    },
+    {
+      "name": "Модель",
+      "values": [
+        {
+          "value": "17 Pro"
+        },
+        {
+          "value": "17 Pro Max"
+        },
+        {
+          "value": "14 Pro"
+        },
+        {
+          "value": "14 Pro Max"
+        },
+        {
+          "value": "15 Pro"
+        },
+        {
+          "value": "15 Pro Max"
+        },
+        {
+          "value": "16 Pro"
+        },
+        {
+          "value": "16 Pro Max"
+        }
+      ]
+    }
+  ],
+  "variants": [
+    {
+      "values": [
+        "Forged Clearcoat",
+        "17 Pro"
+      ],
+      "price": 23000,
+      "image": 0
+    },
+    {
+      "values": [
+        "Forged Clearcoat",
+        "17 Pro Max"
+      ],
+      "price": 23000,
+      "image": 0
+    },
+    {
+      "values": [
+        "Forged Clearcoat",
+        "14 Pro"
+      ],
+      "price": 23000,
+      "image": 1
+    },
+    {
+      "values": [
+        "Forged Clearcoat",
+        "14 Pro Max"
+      ],
+      "price": 23000,
+      "image": 1
+    },
+    {
+      "values": [
+        "Forged Clearcoat",
+        "15 Pro"
+      ],
+      "price": 23000,
+      "image": 1
+    },
+    {
+      "values": [
+        "Forged Clearcoat",
+        "15 Pro Max"
+      ],
+      "price": 23000,
+      "image": 1
+    },
+    {
+      "values": [
+        "Forged Clearcoat",
+        "16 Pro"
+      ],
+      "price": 23000,
+      "image": 1
+    },
+    {
+      "values": [
+        "Forged Clearcoat",
+        "16 Pro Max"
+      ],
+      "price": 23000,
+      "image": 1
+    },
+    {
+      "values": [
+        "Forged Sapphire Blue",
+        "14 Pro"
+      ],
+      "price": 23000,
+      "image": 2
+    },
+    {
+      "values": [
+        "Forged Sapphire Blue",
+        "14 Pro Max"
+      ],
+      "price": 23000,
+      "image": 2
+    },
+    {
+      "values": [
+        "Forged Sapphire Blue",
+        "15 Pro"
+      ],
+      "price": 23000,
+      "image": 2
+    },
+    {
+      "values": [
+        "Forged Sapphire Blue",
+        "15 Pro Max"
+      ],
+      "price": 23000,
+      "image": 2
+    },
+    {
+      "values": [
+        "Forged Sapphire Blue",
+        "16 Pro"
+      ],
+      "price": 23000,
+      "image": 2
+    },
+    {
+      "values": [
+        "Forged Sapphire Blue",
+        "16 Pro Max"
+      ],
+      "price": 23000,
+      "image": 2
+    },
+    {
+      "values": [
+        "Forged Pure Gold",
+        "14 Pro"
+      ],
+      "price": 23000,
+      "image": 3
+    },
+    {
+      "values": [
+        "Forged Pure Gold",
+        "14 Pro Max"
+      ],
+      "price": 23000,
+      "image": 3
+    },
+    {
+      "values": [
+        "Forged Pure Gold",
+        "15 Pro"
+      ],
+      "price": 23000,
+      "image": 3
+    },
+    {
+      "values": [
+        "Forged Pure Gold",
+        "15 Pro Max"
+      ],
+      "price": 23000,
+      "image": 3
+    },
+    {
+      "values": [
+        "Forged Pure Gold",
+        "16 Pro"
+      ],
+      "price": 23000,
+      "image": 3
+    },
+    {
+      "values": [
+        "Forged Pure Gold",
+        "16 Pro Max"
+      ],
+      "price": 23000,
+      "image": 3
+    },
+    {
+      "values": [
+        "Forged Space Purple",
+        "14 Pro"
+      ],
+      "price": 23000,
+      "image": 4
+    },
+    {
+      "values": [
+        "Forged Space Purple",
+        "14 Pro Max"
+      ],
+      "price": 23000,
+      "image": 4
+    },
+    {
+      "values": [
+        "Forged Space Purple",
+        "15 Pro"
+      ],
+      "price": 23000,
+      "image": 4
+    },
+    {
+      "values": [
+        "Forged Space Purple",
+        "15 Pro Max"
+      ],
+      "price": 23000,
+      "image": 4
+    },
+    {
+      "values": [
+        "Forged Space Purple",
+        "16 Pro"
+      ],
+      "price": 23000,
+      "image": 4
+    },
+    {
+      "values": [
+        "Forged Space Purple",
+        "16 Pro Max"
+      ],
+      "price": 23000,
+      "image": 4
+    }
+  ],
+  "extras": [],
+  "oldPath": "817176323492-zaschita-na-kameru-iz-kovanogo-karbona"
+}

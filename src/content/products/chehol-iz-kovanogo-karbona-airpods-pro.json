@@ -1,0 +1,35 @@
+{
+  "title": "ЧЕХОЛ ИЗ КОВАНОГО КАРБОНА — AIRPODS PRO",
+  "category": "cases",
+  "order": 10,
+  "price": 45000,
+  "images": [
+    "../../assets/products/chehol-iz-kovanogo-karbona-airpods-pro/01.jpg",
+    "../../assets/products/chehol-iz-kovanogo-karbona-airpods-pro/02.jpg",
+    "../../assets/products/chehol-iz-kovanogo-karbona-airpods-pro/03.jpg"
+  ],
+  "description": [
+    {
+      "text": "Эксклюзивный ультра-тонкий чехол из кованого карбона ручной работы для Ваших AirPods Pro."
+    },
+    {
+      "text": "Неощутимый вес и толщина, идеальное финишное покрытие и безупречный поистине уникальный карбон в Вашем кармане."
+    },
+    {
+      "title": "Корпус",
+      "text": "эксклюзивный кованый карбон ручной работы на основе волокна G.Angeloni (Италия)"
+    },
+    {
+      "title": "Покрытие",
+      "text": "автомобильный высокоглянцевый или матовый лак"
+    },
+    {
+      "title": "Толщина",
+      "text": "0,6 мм."
+    }
+  ],
+  "options": [],
+  "variants": [],
+  "extras": [],
+  "oldPath": "161335804642-chehol-iz-kovanogo-karbona-airpods-pro"
+}

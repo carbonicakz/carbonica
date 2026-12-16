@@ -1,0 +1,29 @@
+{
+  "title": "РУЧКА ШАРИКОВАЯ ИЗ КАРБОНА И СТАЛИ",
+  "category": "office",
+  "order": 5,
+  "price": 30000,
+  "images": [
+    "../../assets/products/ruchka-sharikovaya-iz-karbona-i-stali/01.jpg",
+    "../../assets/products/ruchka-sharikovaya-iz-karbona-i-stali/02.jpg",
+    "../../assets/products/ruchka-sharikovaya-iz-karbona-i-stali/03.jpg",
+    "../../assets/products/ruchka-sharikovaya-iz-karbona-i-stali/04.jpg"
+  ],
+  "description": [
+    {
+      "text": "Уникальная классическая шариковая ручка из стали и карбона."
+    },
+    {
+      "title": "Материал",
+      "text": "премиальное углеволокно GAngeloni (Италия)"
+    },
+    {
+      "title": "Вес",
+      "text": "5 г"
+    }
+  ],
+  "options": [],
+  "variants": [],
+  "extras": [],
+  "oldPath": "521299871012-ruchka-sharikovaya-iz-karbona-i-stali"
+}

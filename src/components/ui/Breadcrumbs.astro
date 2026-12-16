@@ -1,0 +1,56 @@
+---
+import { url } from '../../lib/url';
+
+interface Props {
+  items: { label: string; href: string }[]; // останній — поточна сторінка
+}
+const { items } = Astro.props;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: items.map(({ label, href }, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: label,
+    item: new URL(url(href), Astro.site),
+  })),
+};
+---
+
+<nav class="crumbs" aria-label="Breadcrumb">
+  <ol>
+    {
+      items.map(({ label, href }, i) => (
+        <li>{i < items.length - 1 ? <a href={url(href)}>{label}</a> : <span aria-current="page">{label}</span>}</li>
+      ))
+    }
+  </ol>
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd).replaceAll('<', '\\u003c')} />
+</nav>
+
+<style>
+  ol {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 0;
+    padding: 0;
+    font-size: var(--fs-sm);
+    color: var(--color-text-muted);
+    list-style: none;
+  }
+
+  li + li::before {
+    content: '/';
+    margin-inline: var(--space-xs);
+  }
+
+  a {
+    text-decoration: none;
+    transition: color var(--transition);
+  }
+
+  a:hover,
+  [aria-current] {
+    color: var(--color-text);
+  }
+</style>

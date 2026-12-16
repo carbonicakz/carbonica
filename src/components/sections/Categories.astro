@@ -1,0 +1,64 @@
+---
+import { getCollection, getEntry } from 'astro:content';
+import SectionTitle from '../ui/SectionTitle.astro';
+import CategoryCard from '../ui/CategoryCard.astro';
+
+const section = (await getEntry('home', 'categories'))!.data;
+const items = (await getCollection('categories')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<section class="section" id="catalog">
+  <div class="container">
+    <SectionTitle>{section.title}</SectionTitle>
+    <ul class="grid" data-reveal-stagger>
+      {
+        items.map(({ data }) => (
+          <li>
+            <CategoryCard title={data.title} href={data.href} image={data.image} />
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-sm);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* Остання непарна картка на мобільних — на всю ширину */
+  .grid li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
+  .grid li:last-child:nth-child(odd) :global(.card) {
+    aspect-ratio: 16 / 9;
+  }
+
+  @media (min-width: 40em) {
+    .grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .grid li:last-child:nth-child(odd) {
+      grid-column: auto;
+    }
+
+    .grid li:last-child:nth-child(odd) :global(.card) {
+      aspect-ratio: 3 / 4;
+    }
+  }
+
+  @media (min-width: 64em) {
+    .grid {
+      grid-template-columns: repeat(5, 1fr);
+      gap: var(--space-md);
+    }
+  }
+</style>

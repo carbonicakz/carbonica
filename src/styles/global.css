@@ -1,0 +1,112 @@
+@import '@fontsource-variable/manrope';
+@import '@fontsource-variable/oswald';
+@import '@fontsource-variable/unbounded';
+@import './fonts.css';
+@import './tokens.css';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: var(--fs-base);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+.container {
+  width: min(100% - 2 * var(--gutter), var(--container));
+  margin-inline: auto;
+}
+
+.section {
+  padding-block: var(--space-2xl) 0;
+}
+
+/* Сторінки без першого екрана: місце під закріплену шапку */
+.page {
+  padding-top: calc(var(--header-h) + var(--space-sm) + var(--space-xl));
+}
+
+/* Поля форм */
+.field {
+  width: 100%;
+  padding: var(--space-sm) var(--space-lg);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  font: inherit;
+  color: var(--color-text);
+  transition: border-color var(--transition);
+}
+
+textarea.field {
+  border-radius: var(--radius-md);
+  resize: vertical;
+}
+
+.field::placeholder {
+  color: var(--color-text-muted);
+}
+
+.field:focus {
+  outline: none;
+  border-color: var(--color-text);
+}
+
+select.field option {
+  background: var(--color-surface);
+}
+
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Початковий стан для появи при скролі (клас ставиться лише коли анімації дозволені) */
+.js-motion [data-reveal],
+.js-motion [data-reveal-stagger] > * {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

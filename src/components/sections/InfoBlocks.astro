@@ -1,0 +1,111 @@
+---
+// Блоки внутрішніх сторінок: з фото — почергово ліворуч/праворуч, без фото — картки
+import type { CollectionEntry } from 'astro:content';
+import SectionTitle from '../ui/SectionTitle.astro';
+import Media from '../ui/Media.astro';
+
+interface Props {
+  title?: string;
+  blocks: CollectionEntry<'pages'>['data']['blocks'];
+  tight?: boolean; // одразу під заголовком сторінки
+}
+const { title, blocks, tight = false } = Astro.props;
+const split = blocks.some((b) => b.image);
+---
+
+<section class:list={!tight && 'section'}>
+  <div class="container">
+    {title && <SectionTitle>{title}</SectionTitle>}
+    <div class:list={split ? 'rows' : ['cards', `cards--${blocks.length}`]}>
+      {
+        blocks.map((b) => (
+          <article class="block" data-reveal>
+            {b.image && (
+              <div class="block__media">
+                <Media src={b.image} alt={b.title} sizes="(min-width: 48em) 50vw, 100vw" />
+              </div>
+            )}
+            <div class="block__text">
+              {b.icon && <img src={b.icon.src} alt="" width="38" height="38" />}
+              <h2>{b.title}</h2>
+              {b.text.map((t) => (
+                <p>{t}</p>
+              ))}
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .rows,
+  .cards {
+    display: grid;
+    gap: var(--space-md);
+  }
+
+  .block {
+    overflow: hidden;
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+  }
+
+  .block__text {
+    display: grid;
+    align-content: start;
+    gap: var(--space-md);
+    padding: var(--space-lg);
+  }
+
+  .block h2 {
+    font: 600 var(--fs-h3) / 1.1 var(--font-heading);
+    text-transform: uppercase;
+  }
+
+  .block p {
+    white-space: pre-line;
+    color: var(--color-text-muted);
+  }
+
+  .block__media :global(img) {
+    width: 100%;
+    height: 100%;
+    max-height: 30rem;
+    object-fit: cover;
+  }
+
+  @media (min-width: 48em) {
+    .rows .block {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .rows .block:nth-child(even) .block__media {
+      order: 2;
+    }
+
+    .rows .block__text {
+      align-content: center;
+    }
+
+    .block__text {
+      padding: var(--space-xl);
+    }
+
+    .cards--2 {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 64em) {
+    .cards--3 {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .cards--3 .block__text {
+      padding: var(--space-lg);
+    }
+  }
+</style>

@@ -1,0 +1,54 @@
+---
+import { getEntry } from 'astro:content';
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import '../styles/global.css';
+import Preloader from '../components/ui/Preloader.astro';
+import Search from '../components/sections/Search.astro';
+import Cart from '../components/sections/Cart.astro';
+import SuccessModal from '../components/ui/SuccessModal.astro';
+import { url } from '../lib/url';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: ImageMetadata;
+  preloader?: boolean;
+  noindex?: boolean;
+}
+const site = (await getEntry('site', 'main'))!.data;
+const { preloader = false, noindex = false, image, description = site.description } = Astro.props;
+const title = Astro.props.title ? `${Astro.props.title} – ${site.name}` : `${site.name} — аксессуары из карбона`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const cover = image && (await getImage({ src: image, width: Math.min(image.width, 1200), format: 'jpg' }));
+---
+
+<!doctype html>
+<html lang="ru" class:list={{ 'is-ready': !preloader }}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    {cover && <meta property="og:image" content={new URL(cover.src, Astro.site)} />}
+    <link rel="icon" href={url('/favicon.svg')} type="image/svg+xml" />
+    <!-- Ховаємо блоки до появи лише коли анімації дозволені -->
+    <script is:inline>
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('js-motion');
+    </script>
+  </head>
+  <body data-whatsapp={site.orderWhatsapp} data-currency={site.currency} data-endpoint={site.formsEndpoint}>
+    {preloader && <Preloader />}
+    <slot />
+    <Search />
+    <Cart />
+    <SuccessModal />
+    <script>
+      import '../scripts/reveal';
+    </script>
+  </body>
+</html>

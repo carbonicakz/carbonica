@@ -1,0 +1,25 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Header from '../../../components/sections/Header.astro';
+import CategoryHead from '../../../components/sections/CategoryHead.astro';
+import ProductGrid from '../../../components/sections/ProductGrid.astro';
+import CustomDesign from '../../../components/sections/CustomDesign.astro';
+import Footer from '../../../components/sections/Footer.astro';
+import { getCategories, getProducts, oneLine } from '../../../lib/products';
+
+export const getStaticPaths = async () =>
+  (await getCategories()).map((category) => ({ params: { category: category.id }, props: { category } }));
+
+const { category } = Astro.props;
+const products = await getProducts(category.id);
+---
+
+<Base title={oneLine(category.data.title)} image={products[0]?.data.images[0]}>
+  <Header />
+  <main>
+    <CategoryHead current={category.id} />
+    <ProductGrid products={products} />
+    <CustomDesign />
+  </main>
+  <Footer />
+</Base>

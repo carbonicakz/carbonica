@@ -1,0 +1,122 @@
+[
+  {
+    "id": "Clearcoat",
+    "image": "../assets/swatches/clearcoat.png"
+  },
+  {
+    "id": "Pure Gold",
+    "image": "../assets/swatches/pure-gold.png"
+  },
+  {
+    "id": "Condensed Copper",
+    "image": "../assets/swatches/condensed-copper.png"
+  },
+  {
+    "id": "Emerald Green",
+    "image": "../assets/swatches/emerald-green.png"
+  },
+  {
+    "id": "Red Apple",
+    "image": "../assets/swatches/red-apple.png"
+  },
+  {
+    "id": "Navy Blue",
+    "image": "../assets/swatches/navy-blue.png"
+  },
+  {
+    "id": "Jewel Blue",
+    "image": "../assets/swatches/jewel-blue.png"
+  },
+  {
+    "id": "Sapphire Blue",
+    "image": "../assets/swatches/sapphire-blue.png"
+  },
+  {
+    "id": "Space Purple",
+    "image": "../assets/swatches/space-purple.jpg"
+  },
+  {
+    "id": "Forged Clearcoat",
+    "image": "../assets/swatches/forged-clearcoat.png"
+  },
+  {
+    "id": "Forged Pure Gold",
+    "image": "../assets/swatches/forged-pure-gold.png"
+  },
+  {
+    "id": "Forged Condensed Copper",
+    "image": "../assets/swatches/forged-condensed-copper.png"
+  },
+  {
+    "id": "Forged Emerald Green",
+    "image": "../assets/swatches/forged-emerald-green.png"
+  },
+  {
+    "id": "Forged Red Apple",
+    "image": "../assets/swatches/forged-red-apple.png"
+  },
+  {
+    "id": "Forged Navy Blue",
+    "image": "../assets/swatches/forged-navy-blue.png"
+  },
+  {
+    "id": "Forged Jewel Blue",
+    "image": "../assets/swatches/forged-jewel-blue.png"
+  },
+  {
+    "id": "Forged Sapphire Blue",
+    "image": "../assets/swatches/forged-sapphire-blue.png"
+  },
+  {
+    "id": "Forged Space Purple",
+    "image": "../assets/swatches/forged-space-purple.jpg"
+  },
+  {
+    "id": "Forged Inlaid",
+    "image": "../assets/swatches/forged-inlaid.png"
+  },
+  {
+    "id": "White Steel",
+    "image": "../assets/swatches/white-steel.jpg"
+  },
+  {
+    "id": "White Gold",
+    "image": "../assets/swatches/white-gold.jpg"
+  },
+  {
+    "id": "Frostbite",
+    "image": "../assets/swatches/frostbite.jpg"
+  },
+  {
+    "id": "Orange Steel",
+    "image": "../assets/swatches/orange-steel.jpg"
+  },
+  {
+    "id": "Orange Gold",
+    "image": "../assets/swatches/orange-gold.jpg"
+  },
+  {
+    "id": "Orange Black",
+    "image": "../assets/swatches/orange-black.jpg"
+  },
+  {
+    "id": "Double Black",
+    "image": "../assets/swatches/double-black.jpg"
+  },
+  {
+    "id": "Black Gold",
+    "image": "../assets/swatches/black-gold.jpg"
+  },
+  {
+    "id": "Black Steel",
+    "image": "../assets/swatches/black-steel.jpg"
+  },
+  {
+    "id": "Gold",
+    "image": "../assets/swatches/gold.jpg"
+  },
+  {
+    "id": "Silver",
+    "image": "../assets/swatches/silver.jpg"
+  }
+]

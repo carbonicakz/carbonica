@@ -1,0 +1,1051 @@
+{
+  "title": "ЦЕЛЬНЫЙ ЧЕХОЛ ИЗ КОВАНОГО КАРБОНА",
+  "category": "cases",
+  "order": 2,
+  "price": 60000,
+  "sku": "SKU0001-1",
+  "images": [
+    "../../assets/products/tselnyy-chehol-iz-kovanogo-karbona/01.jpg",
+    "../../assets/products/tselnyy-chehol-iz-kovanogo-karbona/02.jpg",
+    "../../assets/products/tselnyy-chehol-iz-kovanogo-karbona/03.jpg",
+    "../../assets/products/tselnyy-chehol-iz-kovanogo-karbona/04.jpg",
+    "../../assets/products/tselnyy-chehol-iz-kovanogo-karbona/05.jpg",
+    "../../assets/products/tselnyy-chehol-iz-kovanogo-karbona/06.jpg",
+    "../../assets/products/tselnyy-chehol-iz-kovanogo-karbona/07.jpg",
+    "../../assets/products/tselnyy-chehol-iz-kovanogo-karbona/08.jpg",
+    "../../assets/products/tselnyy-chehol-iz-kovanogo-karbona/09.jpg",
+    "../../assets/products/tselnyy-chehol-iz-kovanogo-karbona/10.jpg",
+    "../../assets/products/tselnyy-chehol-iz-kovanogo-karbona/11.jpg",
+    "../../assets/products/tselnyy-chehol-iz-kovanogo-karbona/12.jpg",
+    "../../assets/products/tselnyy-chehol-iz-kovanogo-karbona/13.jpg",
+    "../../assets/products/tselnyy-chehol-iz-kovanogo-karbona/14.jpg",
+    "../../assets/products/tselnyy-chehol-iz-kovanogo-karbona/15.jpg",
+    "../../assets/products/tselnyy-chehol-iz-kovanogo-karbona/16.jpg",
+    "../../assets/products/tselnyy-chehol-iz-kovanogo-karbona/17.jpg",
+    "../../assets/products/tselnyy-chehol-iz-kovanogo-karbona/18.jpg",
+    "../../assets/products/tselnyy-chehol-iz-kovanogo-karbona/19.jpg",
+    "../../assets/products/tselnyy-chehol-iz-kovanogo-karbona/20.jpg",
+    "../../assets/products/tselnyy-chehol-iz-kovanogo-karbona/21.jpg",
+    "../../assets/products/tselnyy-chehol-iz-kovanogo-karbona/22.jpg",
+    "../../assets/products/tselnyy-chehol-iz-kovanogo-karbona/23.jpg",
+    "../../assets/products/tselnyy-chehol-iz-kovanogo-karbona/24.jpg",
+    "../../assets/products/tselnyy-chehol-iz-kovanogo-karbona/25.jpg",
+    "../../assets/products/tselnyy-chehol-iz-kovanogo-karbona/26.jpg",
+    "../../assets/products/tselnyy-chehol-iz-kovanogo-karbona/27.jpg"
+  ],
+  "description": [
+    {
+      "text": "Точная посадка и подгонка каждого элемента. Неощутимая толщина и вес.\nЧехол из кованого карбона — наш флагманский продукт, полностью ручной работы. Каждое вкрапление этого потрясающего узора выкладывается вручную нашими специалистами создавая уникальный рисунок, который невозможно повторить ни в одном другом изделии. Уникальный аксессуар, разительно отличающийся от всех чехлов, что вы видели ранее."
+    },
+    {
+      "title": "Корпус",
+      "text": "100% кованый карбон ручной работы"
+    },
+    {
+      "title": "Покрытие",
+      "text": "автомобильный высокоглянцевый или матовый лак"
+    },
+    {
+      "title": "Толщина",
+      "text": "0,6 мм."
+    },
+    {
+      "title": "Вес",
+      "text": "17 г."
+    }
+  ],
+  "options": [
+    {
+      "name": "Цвет",
+      "values": [
+        {
+          "value": "Forged Clearcoat",
+          "color": "#1f1f1f"
+        },
+        {
+          "value": "Forged Condensed Copper",
+          "color": "#ff9900"
+        },
+        {
+          "value": "Forged Emerald Green",
+          "color": "#00b800"
+        },
+        {
+          "value": "Forged Pure Gold",
+          "color": "#877e00"
+        },
+        {
+          "value": "Forged Red Apple",
+          "color": "#ff0000"
+        },
+        {
+          "value": "Forged Navy Blue",
+          "color": "#0092c7"
+        },
+        {
+          "value": "Forged Jewel Blue",
+          "color": "#0077ff"
+        },
+        {
+          "value": "Forged Sapphire Blue",
+          "color": "#002ad1"
+        },
+        {
+          "value": "Forged Space Purple",
+          "color": "#9a00ab"
+        }
+      ]
+    },
+    {
+      "name": "Модель",
+      "values": [
+        {
+          "value": "14 Pro"
+        },
+        {
+          "value": "14 Pro Max"
+        },
+        {
+          "value": "15 Pro"
+        },
+        {
+          "value": "15 Pro Max"
+        },
+        {
+          "value": "16 Pro"
+        },
+        {
+          "value": "16 Pro Max"
+        },
+        {
+          "value": "17 Pro Max"
+        },
+        {
+          "value": "17 Pro"
+        },
+        {
+          "value": "17 Air"
+        },
+        {
+          "value": "18 Pro"
+        },
+        {
+          "value": "18 Pro Max"
+        }
+      ]
+    }
+  ],
+  "variants": [
+    {
+      "values": [
+        "Forged Clearcoat",
+        "14 Pro"
+      ],
+      "price": 60000,
+      "sku": "SKU0001-1",
+      "image": 1
+    },
+    {
+      "values": [
+        "Forged Clearcoat",
+        "14 Pro Max"
+      ],
+      "price": 60000,
+      "sku": "SKU0001-2",
+      "image": 1
+    },
+    {
+      "values": [
+        "Forged Clearcoat",
+        "15 Pro"
+      ],
+      "price": 60000,
+      "sku": "SKU0001-3",
+      "image": 1
+    },
+    {
+      "values": [
+        "Forged Clearcoat",
+        "15 Pro Max"
+      ],
+      "price": 60000,
+      "sku": "SKU0001-4",
+      "image": 1
+    },
+    {
+      "values": [
+        "Forged Clearcoat",
+        "16 Pro"
+      ],
+      "price": 60000,
+      "sku": "SKU0001-5",
+      "image": 1
+    },
+    {
+      "values": [
+        "Forged Clearcoat",
+        "16 Pro Max"
+      ],
+      "price": 60000,
+      "sku": "SKU0001-6",
+      "image": 1
+    },
+    {
+      "values": [
+        "Forged Condensed Copper",
+        "14 Pro"
+      ],
+      "price": 60000,
+      "sku": "SKU0001-7",
+      "image": 2
+    },
+    {
+      "values": [
+        "Forged Condensed Copper",
+        "14 Pro Max"
+      ],
+      "price": 60000,
+      "sku": "SKU0001-8",
+      "image": 2
+    },
+    {
+      "values": [
+        "Forged Condensed Copper",
+        "15 Pro"
+      ],
+      "price": 60000,
+      "sku": "SKU0001-9",
+      "image": 2
+    },
+    {
+      "values": [
+        "Forged Condensed Copper",
+        "15 Pro Max"
+      ],
+      "price": 60000,
+      "sku": "SKU0001-10",
+      "image": 2
+    },
+    {
+      "values": [
+        "Forged Condensed Copper",
+        "16 Pro"
+      ],
+      "price": 60000,
+      "sku": "SKU0001-10-11",
+      "image": 2
+    },
+    {
+      "values": [
+        "Forged Condensed Copper",
+        "16 Pro Max"
+      ],
+      "price": 60000,
+      "sku": "SKU0001-10-12",
+      "image": 2
+    },
+    {
+      "values": [
+        "Forged Emerald Green",
+        "14 Pro"
+      ],
+      "price": 60000,
+      "sku": "SKU0001-10-13",
+      "image": 3
+    },
+    {
+      "values": [
+        "Forged Emerald Green",
+        "14 Pro Max"
+      ],
+      "price": 60000,
+      "sku": "SKU0001-10-14",
+      "image": 3
+    },
+    {
+      "values": [
+        "Forged Emerald Green",
+        "15 Pro"
+      ],
+      "price": 60000,
+      "sku": "SKU0001-10-15",
+      "image": 3
+    },
+    {
+      "values": [
+        "Forged Emerald Green",
+        "15 Pro Max"
+      ],
+      "price": 60000,
+      "sku": "SKU0001-10-16",
+      "image": 3
+    },
+    {
+      "values": [
+        "Forged Emerald Green",
+        "16 Pro"
+      ],
+      "price": 60000,
+      "sku": "SKU0001-10-17",
+      "image": 3
+    },
+    {
+      "values": [
+        "Forged Emerald Green",
+        "16 Pro Max"
+      ],
+      "price": 60000,
+      "sku": "SKU0001-10-18",
+      "image": 3
+    },
+    {
+      "values": [
+        "Forged Pure Gold",
+        "14 Pro"
+      ],
+      "price": 60000,
+      "sku": "SKU0001-10-19",
+      "image": 6
+    },
+    {
+      "values": [
+        "Forged Pure Gold",
+        "14 Pro Max"
+      ],
+      "price": 60000,
+      "sku": "SKU0001-10-110",
+      "image": 6
+    },
+    {
+      "values": [
+        "Forged Pure Gold",
+        "15 Pro"
+      ],
+      "price": 60000,
+      "sku": "SKU0001-10-110-21",
+      "image": 6
+    },
+    {
+      "values": [
+        "Forged Pure Gold",
+        "15 Pro Max"
+      ],
+      "price": 60000,
+      "sku": "SKU0001-10-110-22",
+      "image": 6
+    },
+    {
+      "values": [
+        "Forged Pure Gold",
+        "16 Pro"
+      ],
+      "price": 60000,
+      "sku": "SKU0001-10-110-23",
+      "image": 6
+    },
+    {
+      "values": [
+        "Forged Pure Gold",
+        "16 Pro Max"
+      ],
+      "price": 60000,
+      "sku": "SKU0001-10-110-24",
+      "image": 6
+    },
+    {
+      "values": [
+        "Forged Red Apple",
+        "14 Pro"
+      ],
+      "price": 60000,
+      "sku": "SKU0001-10-110-25",
+      "image": 7
+    },
+    {
+      "values": [
+        "Forged Red Apple",
+        "14 Pro Max"
+      ],
+      "price": 60000,
+      "sku": "SKU0001-10-110-26",
+      "image": 7
+    },
+    {
+      "values": [
+        "Forged Red Apple",
+        "15 Pro"
+      ],
+      "price": 60000,
+      "sku": "SKU0001-10-110-27",
+      "image": 7
+    },
+    {
+      "values": [
+        "Forged Red Apple",
+        "15 Pro Max"
+      ],
+      "price": 60000,
+      "sku": "SKU0001-10-110-28",
+      "image": 7
+    },
+    {
+      "values": [
+        "Forged Red Apple",
+        "16 Pro"
+      ],
+      "price": 60000,
+      "sku": "SKU0001-10-110-29",
+      "image": 7
+    },
+    {
+      "values": [
+        "Forged Red Apple",
+        "16 Pro Max"
+      ],
+      "price": 60000,
+      "sku": "SKU0001-10-110-210",
+      "image": 7
+    },
+    {
+      "values": [
+        "Forged Navy Blue",
+        "14 Pro"
+      ],
+      "price": 60000,
+      "sku": "SKU0001-10-110-210-31",
+      "image": 5
+    },
+    {
+      "values": [
+        "Forged Navy Blue",
+        "14 Pro Max"
+      ],
+      "price": 60000,
+      "sku": "SKU0001-10-110-210-32",
+      "image": 5
+    },
+    {
+      "values": [
+        "Forged Navy Blue",
+        "15 Pro"
+      ],
+      "price": 60000,
+      "sku": "SKU0001-10-110-210-33",
+      "image": 5
+    },
+    {
+      "values": [
+        "Forged Navy Blue",
+        "15 Pro Max"
+      ],
+      "price": 60000,
+      "sku": "SKU0001-10-110-210-34",
+      "image": 5
+    },
+    {
+      "values": [
+        "Forged Navy Blue",
+        "16 Pro"
+      ],
+      "price": 60000,
+      "sku": "SKU0001-10-110-210-35",
+      "image": 5
+    },
+    {
+      "values": [
+        "Forged Navy Blue",
+        "16 Pro Max"
+      ],
+      "price": 60000,
+      "sku": "SKU0001-10-110-210-36",
+      "image": 5
+    },
+    {
+      "values": [
+        "Forged Jewel Blue",
+        "14 Pro"
+      ],
+      "price": 60000,
+      "sku": "SKU0001-10-110-210-37",
+      "image": 4
+    },
+    {
+      "values": [
+        "Forged Jewel Blue",
+        "14 Pro Max"
+      ],
+      "price": 60000,
+      "sku": "SKU0001-10-110-210-38",
+      "image": 4
+    },
+    {
+      "values": [
+        "Forged Jewel Blue",
+        "15 Pro"
+      ],
+      "price": 60000,
+      "sku": "SKU0001-10-110-210-39",
+      "image": 4
+    },
+    {
+      "values": [
+        "Forged Jewel Blue",
+        "15 Pro Max"
+      ],
+      "price": 60000,
+      "sku": "SKU0001-10-110-210-310",
+      "image": 4
+    },
+    {
+      "values": [
+        "Forged Jewel Blue",
+        "16 Pro"
+      ],
+      "price": 60000,
+      "sku": "SKU0001-10-110-210-310-41",
+      "image": 4
+    },
+    {
+      "values": [
+        "Forged Jewel Blue",
+        "16 Pro Max"
+      ],
+      "price": 60000,
+      "sku": "SKU0001-10-110-210-310-42",
+      "image": 4
+    },
+    {
+      "values": [
+        "Forged Sapphire Blue",
+        "14 Pro"
+      ],
+      "price": 60000,
+      "sku": "SKU0001-10-110-210-310-43",
+      "image": 8
+    },
+    {
+      "values": [
+        "Forged Sapphire Blue",
+        "14 Pro Max"
+      ],
+      "price": 60000,
+      "sku": "SKU0001-10-110-210-310-44",
+      "image": 8
+    },
+    {
+      "values": [
+        "Forged Sapphire Blue",
+        "15 Pro"
+      ],
+      "price": 60000,
+      "sku": "SKU0001-10-110-210-310-45",
+      "image": 8
+    },
+    {
+      "values": [
+        "Forged Sapphire Blue",
+        "15 Pro Max"
+      ],
+      "price": 60000,
+      "sku": "SKU0001-10-110-210-310-46",
+      "image": 8
+    },
+    {
+      "values": [
+        "Forged Sapphire Blue",
+        "16 Pro"
+      ],
+      "price": 60000,
+      "sku": "SKU0001-10-110-210-310-47",
+      "image": 8
+    },
+    {
+      "values": [
+        "Forged Sapphire Blue",
+        "16 Pro Max"
+      ],
+      "price": 60000,
+      "sku": "SKU0001-10-110-210-310-48",
+      "image": 8
+    },
+    {
+      "values": [
+        "Forged Space Purple",
+        "14 Pro"
+      ],
+      "price": 60000,
+      "sku": "SKU0001-10-110-210-310-49",
+      "image": 9
+    },
+    {
+      "values": [
+        "Forged Space Purple",
+        "14 Pro Max"
+      ],
+      "price": 60000,
+      "sku": "SKU0001-10-110-210-310-410",
+      "image": 9
+    },
+    {
+      "values": [
+        "Forged Space Purple",
+        "15 Pro"
+      ],
+      "price": 60000,
+      "sku": "SKU0001-10-110-210-310-410-51",
+      "image": 9
+    },
+    {
+      "values": [
+        "Forged Space Purple",
+        "15 Pro Max"
+      ],
+      "price": 60000,
+      "sku": "SKU0001-10-110-210-310-410-52",
+      "image": 9
+    },
+    {
+      "values": [
+        "Forged Space Purple",
+        "16 Pro"
+      ],
+      "price": 60000,
+      "sku": "SKU0001-10-110-210-310-410-53",
+      "image": 9
+    },
+    {
+      "values": [
+        "Forged Space Purple",
+        "16 Pro Max"
+      ],
+      "price": 60000,
+      "sku": "SKU0001-10-110-210-310-410-54",
+      "image": 9
+    },
+    {
+      "values": [
+        "Forged Clearcoat",
+        "17 Pro Max"
+      ],
+      "price": 60000,
+      "sku": "SKU0001-10-110-210-310-410-55",
+      "image": 0
+    },
+    {
+      "values": [
+        "Forged Condensed Copper",
+        "17 Pro Max"
+      ],
+      "price": 60000,
+      "sku": "SKU0001-10-110-210-310-410-56",
+      "image": 14
+    },
+    {
+      "values": [
+        "Forged Emerald Green",
+        "17 Pro Max"
+      ],
+      "price": 60000,
+      "sku": "SKU0001-10-110-210-310-410-57",
+      "image": 17
+    },
+    {
+      "values": [
+        "Forged Jewel Blue",
+        "17 Pro Max"
+      ],
+      "price": 60000,
+      "sku": "SKU0001-10-110-210-310-410-58",
+      "image": 15
+    },
+    {
+      "values": [
+        "Forged Navy Blue",
+        "17 Pro Max"
+      ],
+      "price": 60000,
+      "sku": "SKU0001-10-110-210-310-410-59",
+      "image": 16
+    },
+    {
+      "values": [
+        "Forged Pure Gold",
+        "17 Pro Max"
+      ],
+      "price": 60000,
+      "sku": "SKU0001-10-110-210-310-410-510",
+      "image": 11
+    },
+    {
+      "values": [
+        "Forged Red Apple",
+        "17 Pro Max"
+      ],
+      "price": 60000,
+      "sku": "SKU0001-10-110-210-310-410-510-61",
+      "image": 13
+    },
+    {
+      "values": [
+        "Forged Sapphire Blue",
+        "17 Pro Max"
+      ],
+      "price": 60000,
+      "sku": "SKU0001-10-110-210-310-410-510-62",
+      "image": 12
+    },
+    {
+      "values": [
+        "Forged Space Purple",
+        "17 Pro Max"
+      ],
+      "price": 60000,
+      "sku": "SKU0001-10-110-210-310-410-510-63",
+      "image": 10
+    },
+    {
+      "values": [
+        "Forged Clearcoat",
+        "17 Pro"
+      ],
+      "price": 60000,
+      "sku": "SKU0001-10-110-210-310-410-510-64",
+      "image": 0
+    },
+    {
+      "values": [
+        "Forged Condensed Copper",
+        "17 Pro"
+      ],
+      "price": 60000,
+      "sku": "SKU0001-10-110-210-310-410-510-65",
+      "image": 14
+    },
+    {
+      "values": [
+        "Forged Emerald Green",
+        "17 Pro"
+      ],
+      "price": 60000,
+      "sku": "SKU0001-10-110-210-310-410-510-66",
+      "image": 17
+    },
+    {
+      "values": [
+        "Forged Jewel Blue",
+        "17 Pro"
+      ],
+      "price": 60000,
+      "sku": "SKU0001-10-110-210-310-410-510-67",
+      "image": 15
+    },
+    {
+      "values": [
+        "Forged Navy Blue",
+        "17 Pro"
+      ],
+      "price": 60000,
+      "sku": "SKU0001-10-110-210-310-410-510-68",
+      "image": 16
+    },
+    {
+      "values": [
+        "Forged Pure Gold",
+        "17 Pro"
+      ],
+      "price": 60000,
+      "sku": "SKU0001-10-110-210-310-410-510-69",
+      "image": 11
+    },
+    {
+      "values": [
+        "Forged Red Apple",
+        "17 Pro"
+      ],
+      "price": 60000,
+      "sku": "SKU0001-10-110-210-310-410-510-610",
+      "image": 13
+    },
+    {
+      "values": [
+        "Forged Sapphire Blue",
+        "17 Pro"
+      ],
+      "price": 60000,
+      "sku": "SKU0001-10-110-210-310-410-510-610-71",
+      "image": 12
+    },
+    {
+      "values": [
+        "Forged Space Purple",
+        "17 Pro"
+      ],
+      "price": 60000,
+      "sku": "SKU0001-10-110-210-310-410-510-610-72",
+      "image": 10
+    },
+    {
+      "values": [
+        "Forged Clearcoat",
+        "17 Air"
+      ],
+      "price": 65000,
+      "sku": "SKU0001-10-110-210-310-410-510-610-73",
+      "image": 18
+    },
+    {
+      "values": [
+        "Forged Condensed Copper",
+        "17 Air"
+      ],
+      "price": 65000,
+      "sku": "SKU0001-10-110-210-310-410-510-610-74",
+      "image": 21
+    },
+    {
+      "values": [
+        "Forged Emerald Green",
+        "17 Air"
+      ],
+      "price": 65000,
+      "sku": "SKU0001-10-110-210-310-410-510-610-75",
+      "image": 26
+    },
+    {
+      "values": [
+        "Forged Jewel Blue",
+        "17 Air"
+      ],
+      "price": 65000,
+      "sku": "SKU0001-10-110-210-310-410-510-610-76",
+      "image": 23
+    },
+    {
+      "values": [
+        "Forged Navy Blue",
+        "17 Air"
+      ],
+      "price": 65000,
+      "sku": "SKU0001-10-110-210-310-410-510-610-77",
+      "image": 24
+    },
+    {
+      "values": [
+        "Forged Pure Gold",
+        "17 Air"
+      ],
+      "price": 65000,
+      "sku": "SKU0001-10-110-210-310-410-510-610-78",
+      "image": 22
+    },
+    {
+      "values": [
+        "Forged Red Apple",
+        "17 Air"
+      ],
+      "price": 65000,
+      "sku": "SKU0001-10-110-210-310-410-510-610-79",
+      "image": 25
+    },
+    {
+      "values": [
+        "Forged Sapphire Blue",
+        "17 Air"
+      ],
+      "price": 65000,
+      "sku": "SKU0001-10-110-210-310-410-510-610-710",
+      "image": 19
+    },
+    {
+      "values": [
+        "Forged Space Purple",
+        "17 Air"
+      ],
+      "price": 65000,
+      "sku": "SKU0001-10-110-210-310-410-510-610-710-81",
+      "image": 20
+    },
+    {
+      "values": [
+        "Forged Clearcoat",
+        "18 Pro"
+      ],
+      "price": 65000,
+      "sku": "SKU0001-10-110-210-310-410-510-610-710-82",
+      "image": 0
+    },
+    {
+      "values": [
+        "Forged Clearcoat",
+        "18 Pro Max"
+      ],
+      "price": 65000,
+      "sku": "SKU0001-10-110-210-310-410-510-610-710-83",
+      "image": 0
+    },
+    {
+      "values": [
+        "Forged Condensed Copper",
+        "18 Pro"
+      ],
+      "price": 65000,
+      "sku": "SKU0001-10-110-210-310-410-510-610-710-84",
+      "image": 14
+    },
+    {
+      "values": [
+        "Forged Condensed Copper",
+        "18 Pro Max"
+      ],
+      "price": 65000,
+      "sku": "SKU0001-10-110-210-310-410-510-610-710-85",
+      "image": 14
+    },
+    {
+      "values": [
+        "Forged Emerald Green",
+        "18 Pro"
+      ],
+      "price": 65000,
+      "sku": "SKU0001-10-110-210-310-410-510-610-710-86",
+      "image": 17
+    },
+    {
+      "values": [
+        "Forged Emerald Green",
+        "18 Pro Max"
+      ],
+      "price": 65000,
+      "sku": "SKU0001-10-110-210-310-410-510-610-710-87",
+      "image": 17
+    },
+    {
+      "values": [
+        "Forged Jewel Blue",
+        "18 Pro"
+      ],
+      "price": 65000,
+      "sku": "SKU0001-10-110-210-310-410-510-610-710-88",
+      "image": 15
+    },
+    {
+      "values": [
+        "Forged Jewel Blue",
+        "18 Pro Max"
+      ],
+      "price": 65000,
+      "sku": "SKU0001-10-110-210-310-410-510-610-710-89",
+      "image": 15
+    },
+    {
+      "values": [
+        "Forged Navy Blue",
+        "18 Pro"
+      ],
+      "price": 65000,
+      "sku": "SKU0001-10-110-210-310-410-510-610-710-810",
+      "image": 16
+    },
+    {
+      "values": [
+        "Forged Navy Blue",
+        "18 Pro Max"
+      ],
+      "price": 65000,
+      "sku": "SKU0001-10-110-210-310-410-510-610-710-810-91",
+      "image": 16
+    },
+    {
+      "values": [
+        "Forged Pure Gold",
+        "18 Pro"
+      ],
+      "price": 65000,
+      "sku": "SKU0001-10-110-210-310-410-510-610-710-810-92",
+      "image": 11
+    },
+    {
+      "values": [
+        "Forged Pure Gold",
+        "18 Pro Max"
+      ],
+      "price": 65000,
+      "sku": "SKU0001-10-110-210-310-410-510-610-710-810-93",
+      "image": 11
+    },
+    {
+      "values": [
+        "Forged Red Apple",
+        "18 Pro"
+      ],
+      "price": 65000,
+      "sku": "SKU0001-10-110-210-310-410-510-610-710-810-94",
+      "image": 13
+    },
+    {
+      "values": [
+        "Forged Red Apple",
+        "18 Pro Max"
+      ],
+      "price": 65000,
+      "sku": "SKU0001-10-110-210-310-410-510-610-710-810-95",
+      "image": 13
+    },
+    {
+      "values": [
+        "Forged Sapphire Blue",
+        "18 Pro"
+      ],
+      "price": 65000,
+      "sku": "SKU0001-10-110-210-310-410-510-610-710-810-96",
+      "image": 12
+    },
+    {
+      "values": [
+        "Forged Sapphire Blue",
+        "18 Pro Max"
+      ],
+      "price": 65000,
+      "sku": "SKU0001-10-110-210-310-410-510-610-710-810-97",
+      "image": 12
+    },
+    {
+      "values": [
+        "Forged Space Purple",
+        "18 Pro"
+      ],
+      "price": 65000,
+      "sku": "SKU0001-10-110-210-310-410-510-610-710-810-98",
+      "image": 10
+    },
+    {
+      "values": [
+        "Forged Space Purple",
+        "18 Pro Max"
+      ],
+      "price": 65000,
+      "sku": "SKU0001-10-110-210-310-410-510-610-710-810-99",
+      "image": 10
+    }
+  ],
+  "extras": [
+    {
+      "name": "Выбрать дизайн",
+      "values": [
+        {
+          "label": "Без печати",
+          "price": 0
+        },
+        {
+          "label": "Ультрафиолетовая печать (+5000 ₸)",
+          "price": 5000
+        },
+        {
+          "label": "Гальваническое золочение/серебрение (+15 000 ₸)",
+          "price": 15000
+        }
+      ]
+    }
+  ],
+  "oldPath": "972161385582-tselnii-chehol-iz-kovanogo-karbona"
+}

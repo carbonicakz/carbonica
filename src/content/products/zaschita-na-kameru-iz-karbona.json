@@ -1,0 +1,28 @@
+{
+  "title": "ЗАЩИТА НА КАМЕРУ ИЗ КАРБОНА",
+  "category": "cases",
+  "order": 11,
+  "price": 20000,
+  "images": [
+    "../../assets/products/zaschita-na-kameru-iz-karbona/01.jpg",
+    "../../assets/products/zaschita-na-kameru-iz-karbona/02.jpg",
+    "../../assets/products/zaschita-na-kameru-iz-karbona/03.jpg"
+  ],
+  "description": [
+    {
+      "text": "Минималистичная накладка с эстетичным карбоновым паттерном защищает линзы от царапин, пыли и отпечатков пальцев. Сочетается со всеми чехлами Carbonica, включая оригинальные аксессуары от Apple."
+    },
+    {
+      "title": "Корпус",
+      "text": "100% премиальное углеволокно G.Angeloni (Италия)"
+    },
+    {
+      "title": "Покрытие",
+      "text": "автомобильный высокоглянцевый или матовый лак"
+    }
+  ],
+  "options": [],
+  "variants": [],
+  "extras": [],
+  "oldPath": "690669982332-zaschita-na-kameru-iz-karbona"
+}

@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.astro/
+.DS_Store
+._*
+
+# Старий сайт з Tilda та резервні копії — лише на цьому комп'ютері
+*CARBONICA*.html
+*CARBONICA*_files/
+_backup-*/
+_drafts/
+_public-fonts-ttf/
+/*.html
+/*_files/
+.env*

@@ -1,0 +1,49 @@
+{
+  "title": "ЗАЖИМ ДЛЯ ДЕНЕГ ИЗ КАРБОНА",
+  "category": "gifts",
+  "order": 5,
+  "price": 25000,
+  "images": [
+    "../../assets/products/zazhim-dlya-deneg-iz-karbona/01.jpg",
+    "../../assets/products/zazhim-dlya-deneg-iz-karbona/02.jpg",
+    "../../assets/products/zazhim-dlya-deneg-iz-karbona/03.jpg"
+  ],
+  "description": [
+    {
+      "text": "Зажим для денег из настоящего карбона, который Вам никогда не захочется убирать в карман."
+    },
+    {
+      "text": "Прочный и легкий\nНе теряет жесткости и силы сжатия"
+    },
+    {
+      "title": "Материал",
+      "text": "премиальное углеволокно GAngeloni (Италия)."
+    },
+    {
+      "title": "Вес",
+      "text": "5 г."
+    }
+  ],
+  "options": [],
+  "variants": [],
+  "extras": [
+    {
+      "name": "Выбрать дизайн",
+      "values": [
+        {
+          "label": "Без печати",
+          "price": 0
+        },
+        {
+          "label": "Ультрафиолетовая печать (+3000 ₸)",
+          "price": 3000
+        },
+        {
+          "label": "Гальваническое золочение/серебрение (+6000 ₸)",
+          "price": 6000
+        }
+      ]
+    }
+  ],
+  "oldPath": "492409342182-zazhim-dlya-deneg-iz-karbona"
+}

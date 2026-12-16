@@ -1,0 +1,82 @@
+---
+import { getEntry } from 'astro:content';
+import 'intl-tel-input/styles';
+
+interface Props {
+  id: string;
+  label: string;
+  name?: string;
+  required?: boolean;
+}
+const { id, label, name = 'phone', required = true } = Astro.props;
+const t = (await getEntry('site', 'main'))!.data.ui.phone;
+---
+
+<div class="phone">
+  <label class="visually-hidden" for={id}>{label}</label>
+  <input
+    class="field"
+    id={id}
+    type="tel"
+    name={name}
+    autocomplete="tel"
+    placeholder={label}
+    required={required}
+    data-phone
+    data-label={label}
+    data-required={t.required}
+    data-invalid={t.invalid}
+    aria-describedby={`${id}-error`}
+  />
+  <p class="phone__error" id={`${id}-error`} role="alert"></p>
+</div>
+
+<style>
+  .phone__error {
+    margin-top: var(--space-2xs);
+    padding-inline: var(--space-lg);
+    font-size: var(--fs-sm);
+    color: var(--color-error);
+  }
+
+  .phone__error:empty {
+    display: none;
+  }
+
+  .field[aria-invalid='true'] {
+    border-color: var(--color-error);
+  }
+
+  /* Тема intl-tel-input: список країн на мобільних додається поза компонентом */
+  :global(.iti) {
+    --iti-hover-color: var(--color-surface-2);
+    --iti-border-color: var(--color-line);
+    --iti-country-selector-bg: var(--color-surface);
+    --iti-icon-color: var(--color-text-muted);
+
+    display: block;
+    color: var(--color-text);
+  }
+
+  :global(.iti__search-input) {
+    border: 0;
+    outline: none;
+    background: transparent;
+    font: inherit;
+    color: var(--color-text);
+  }
+
+  :global(.iti .iti__selected-country-primary) {
+    padding-left: var(--space-lg);
+    border-radius: var(--radius-pill) 0 0 var(--radius-pill);
+  }
+
+  :global(.iti__country-selector) {
+    overflow: hidden;
+    border-radius: var(--radius-sm);
+  }
+</style>
+
+<script>
+  import '../../scripts/phone';
+</script>

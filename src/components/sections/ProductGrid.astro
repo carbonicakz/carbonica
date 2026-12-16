@@ -1,0 +1,46 @@
+---
+import ProductCard from '../ui/ProductCard.astro';
+import SectionTitle from '../ui/SectionTitle.astro';
+import type { Product } from '../../lib/products';
+
+interface Props {
+  products: Product[];
+  title?: string;
+}
+const { products, title } = Astro.props;
+---
+
+<section class:list={title && 'section'}>
+  <div class="container">
+    {title && <SectionTitle>{title}</SectionTitle>}
+    <ul class:list={['grid', title && 'grid--row']} data-reveal-stagger>
+      {products.map((product) => <li><ProductCard product={product} /></li>)}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .grid {
+    display: grid;
+    gap: var(--space-md);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (min-width: 30em) {
+    .grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 64em) {
+    .grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .grid--row {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+</style>

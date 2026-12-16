@@ -1,0 +1,307 @@
+---
+import { getCollection, getEntry } from 'astro:content';
+import { url } from '../../lib/url';
+import logo from '../../assets/brand/logo-full.svg';
+
+const site = (await getEntry('site', 'main'))!.data;
+const { ui } = site;
+const icons = new Map((await getCollection('categories')).map((c) => [c.data.href, c.data.icon]));
+const path = Astro.url.pathname;
+const isCatalog = (href: string) => href.startsWith('/catalog/');
+---
+
+<header class="header">
+  <div class="container header__bar">
+    <a class="header__logo" href={url('/')} aria-label={site.name}>
+      <img src={logo.src} alt="" width="140" height="24" />
+    </a>
+
+    <div class="header__actions">
+      <button class="header__icon" type="button" data-open-dialog="search" aria-label={ui.search.title}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="m16 16 4 4" /></svg>
+      </button>
+      <button class="header__icon" type="button" data-open-dialog="cart" aria-label={ui.cart.open}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 8.5h13l-1 11h-11zM9 8.5V7a3 3 0 0 1 6 0v1.5" /></svg>
+        <span class="header__count" data-cart-count hidden></span>
+      </button>
+    </div>
+
+    <button class="header__toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label={ui.menu}>
+      <span></span><span></span>
+    </button>
+
+    <nav id="site-nav" class="header__nav" aria-label={ui.menu}>
+      <ul>
+        {
+          site.nav.map((item) => {
+            const sub = isCatalog(item.href);
+            const current = sub ? path.startsWith(url('/catalog/')) : path === url(item.href);
+            return (
+              <li class:list={{ 'has-sub': sub }}>
+                <a href={url(item.href)} aria-current={current ? 'true' : undefined}>
+                  {item.label}
+                </a>
+                {sub && (
+                  <ul class="header__sub">
+                    {site.catalog.map((c) => (
+                      <li>
+                        <a href={url(c.href)} aria-current={path.startsWith(url(c.href)) ? 'true' : undefined}>
+                          {icons.has(c.href) && <img src={icons.get(c.href)!.src} alt="" width="28" height="28" />}
+                          {c.label}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </li>
+            );
+          })
+        }
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .header {
+    position: fixed;
+    inset: var(--space-sm) 0 auto;
+    z-index: 10;
+  }
+
+  .header__bar {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: var(--header-h);
+    padding-inline: var(--space-md);
+    border: 1px solid rgb(255 255 255 / 0.08);
+    border-radius: var(--radius-pill);
+    background: var(--color-glass);
+    backdrop-filter: blur(14px);
+  }
+
+  .header__logo img {
+    width: min(10.5rem, 100vw - 13.5rem); /* щоб на вузьких екранах не торкалося іконок */
+    height: auto;
+  }
+
+  .header__toggle {
+    display: grid;
+    gap: 6px;
+    padding: var(--space-xs);
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+
+  .header__toggle span {
+    display: block;
+    width: 1.5rem;
+    height: 1.5px;
+    background: var(--color-text);
+    transition: transform var(--transition);
+  }
+
+  .header__toggle[aria-expanded='true'] span:first-child {
+    transform: translateY(3.75px) rotate(45deg);
+  }
+
+  .header__toggle[aria-expanded='true'] span:last-child {
+    transform: translateY(-3.75px) rotate(-45deg);
+  }
+
+  /* Мобільне меню — випадна панель */
+  .header__nav {
+    position: absolute;
+    inset: calc(100% + var(--space-xs)) 0 auto;
+    display: none;
+    padding: var(--space-lg);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+  }
+
+  .header__nav.is-open {
+    display: block;
+  }
+
+  .header__nav ul {
+    display: grid;
+    gap: var(--space-md);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .header__nav a {
+    font-size: var(--fs-sm);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--color-text);
+    opacity: 0.8;
+    transition: opacity var(--transition);
+  }
+
+  .header__nav a:hover,
+  .header__nav a[aria-current] {
+    opacity: 1;
+  }
+
+  .header__nav .header__sub {
+    gap: var(--space-sm);
+    margin-top: var(--space-sm);
+    padding-left: var(--space-md);
+    border-left: 1px solid var(--color-line);
+  }
+
+  .header__sub a {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+  }
+
+  .header__sub img {
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+
+  .header__actions {
+    display: flex;
+    gap: var(--space-xs);
+    margin-left: auto;
+    margin-right: var(--space-xs);
+  }
+
+  .header__icon {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0;
+    border: 1px solid rgb(255 255 255 / 0.25);
+    border-radius: 50%;
+    background: none;
+    cursor: pointer;
+    color: var(--color-text);
+    transition:
+      background-color var(--transition),
+      color var(--transition);
+  }
+
+  .header__icon:hover {
+    background: var(--color-text);
+    color: var(--color-bg);
+  }
+
+  .header__icon svg {
+    width: 1.125rem;
+    height: 1.125rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+  }
+
+  .header__count {
+    position: absolute;
+    top: calc(-1 * var(--space-2xs));
+    right: calc(-1 * var(--space-2xs));
+    min-width: 1.25rem;
+    padding-inline: var(--space-2xs);
+    border-radius: var(--radius-pill);
+    background: var(--color-accent);
+    font: 600 var(--fs-xs) / 1.25rem var(--font-body);
+    text-align: center;
+    color: var(--color-text);
+  }
+
+  .header__count[hidden] {
+    display: none;
+  }
+
+  @media (min-width: 24em) {
+    .header__bar {
+      padding-inline: var(--space-lg);
+    }
+  }
+
+  @media (min-width: 72em) {
+    .header__toggle {
+      display: none;
+    }
+
+    .header__actions {
+      order: 2;
+      margin: 0 0 0 var(--space-xl);
+    }
+
+    .header__nav {
+      margin-left: auto;
+      position: static;
+      display: flex;
+      align-items: center;
+      gap: var(--space-xl);
+      padding: 0;
+      background: none;
+    }
+
+    .header__nav ul {
+      display: flex;
+      gap: var(--space-xl);
+    }
+
+    .has-sub {
+      position: relative;
+    }
+
+    /* Підменю каталогу — при наведенні або фокусі; ::before тримає його відкритим у проміжку */
+    .header__nav .header__sub {
+      position: absolute;
+      top: calc(100% + var(--space-lg));
+      left: calc(-1 * var(--space-lg));
+      display: grid;
+      width: max-content;
+      margin: 0;
+      padding: var(--space-lg);
+      border: 0;
+      border-radius: var(--radius-md);
+      background: var(--color-surface);
+      visibility: hidden;
+      opacity: 0;
+      transition:
+        opacity var(--transition),
+        visibility var(--transition);
+    }
+
+    .header__sub::before {
+      content: '';
+      position: absolute;
+      inset: calc(-1 * var(--space-lg)) 0 auto;
+      height: var(--space-lg);
+    }
+
+    .has-sub:hover .header__sub,
+    .has-sub:focus-within .header__sub {
+      visibility: visible;
+      opacity: 1;
+    }
+  }
+</style>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('.header__toggle');
+  const nav = document.getElementById('site-nav');
+  toggle?.addEventListener('click', () => {
+    const open = toggle.getAttribute('aria-expanded') !== 'true';
+    toggle.setAttribute('aria-expanded', String(open));
+    nav?.classList.toggle('is-open', open);
+  });
+
+  document.querySelectorAll<HTMLElement>('[data-open-dialog]').forEach((btn) =>
+    btn.addEventListener('click', () =>
+      document.querySelector<HTMLDialogElement>(`dialog[data-dialog="${btn.dataset.openDialog}"]`)?.showModal(),
+    ),
+  );
+</script>

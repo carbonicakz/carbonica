@@ -1,0 +1,104 @@
+---
+import type { ImageMetadata } from 'astro';
+import Media from './Media.astro';
+import { url } from '../../lib/url';
+
+interface Props {
+  title: string;
+  href: string;
+  image: ImageMetadata;
+}
+const { title, href, image } = Astro.props;
+---
+
+<a class="card" href={url(href)}>
+  <Media src={image} alt="" sizes="(min-width: 64em) 220px, (min-width: 40em) 33vw, 50vw" class="card__img" />
+  <span class="card__body">
+    <span class="card__title">{title}</span>
+    <svg class="card__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>
+  </span>
+</a>
+
+<style>
+  .card {
+    position: relative;
+    display: block;
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    border-radius: var(--radius-md);
+    background: var(--color-surface-2);
+    text-decoration: none;
+    isolation: isolate;
+  }
+
+  .card :global(.card__img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.8s var(--ease-out);
+  }
+
+  .card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgb(0 0 0 / 0.75), transparent 55%);
+  }
+
+  .card__body {
+    position: absolute;
+    inset: auto 0 0;
+    z-index: 1;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-xs);
+    padding: var(--space-md);
+  }
+
+  .card__title {
+    font: 600 var(--fs-card) / 1.05 var(--font-heading);
+    white-space: pre-line;
+    text-transform: uppercase;
+  }
+
+  .card__arrow {
+    flex: none;
+    width: 2rem;
+    height: 2rem;
+    padding: 0.4rem;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    transition:
+      background-color var(--transition),
+      color var(--transition),
+      transform var(--transition);
+  }
+
+  .card:hover :global(.card__img) {
+    transform: scale(1.06);
+  }
+
+  .card:hover .card__arrow {
+    background: var(--color-text);
+    color: var(--color-bg);
+    transform: rotate(45deg);
+  }
+
+  .card:focus-visible {
+    outline: 2px solid var(--color-text);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .card :global(.card__img),
+    .card__arrow {
+      transition: none;
+    }
+  }
+</style>

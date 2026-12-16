@@ -1,0 +1,41 @@
+{
+  "title": "ЧЕМОДАН ИЗ КАРБОНА ЛАКИРОВАННЫЙ (M)",
+  "category": "bags",
+  "order": 6,
+  "price": 500000,
+  "images": [
+    "../../assets/products/chemodan-iz-karbona-lakirovannyy-m/01.jpg",
+    "../../assets/products/chemodan-iz-karbona-lakirovannyy-m/02.jpg",
+    "../../assets/products/chemodan-iz-karbona-lakirovannyy-m/03.jpg",
+    "../../assets/products/chemodan-iz-karbona-lakirovannyy-m/04.jpg",
+    "../../assets/products/chemodan-iz-karbona-lakirovannyy-m/05.jpg",
+    "../../assets/products/chemodan-iz-karbona-lakirovannyy-m/06.jpg"
+  ],
+  "description": [
+    {
+      "text": "Эксклюзивный дорожный чемодан из карбона и авиационного алюминия — это не просто багаж, это невероятно надежный символ статуса и роскоши."
+    },
+    {
+      "text": "Он выполнен из 100% карбона и алюминия, что делает его не только прочным и долговечным, но и невероятно легким."
+    },
+    {
+      "text": "Элементы корпуса из 100% карбона\nНадежный алюминиевый каркас\nДва кодовых замка\nРукоятки с микролифтом\nВнутренние отделения с органайзерами\nПолиуретановые бесшумные колеса\nТелескопическая ручка"
+    },
+    {
+      "title": "Материал",
+      "text": "Карбон, авиационный алюминий"
+    },
+    {
+      "title": "Вес",
+      "text": "3,5 кг"
+    },
+    {
+      "title": "Размеры",
+      "text": "55×35×22 см"
+    }
+  ],
+  "options": [],
+  "variants": [],
+  "extras": [],
+  "oldPath": "296602958654-chemodan-iz-karbona-lakirovannii-m"
+}

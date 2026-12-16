@@ -1,0 +1,35 @@
+{
+  "title": "ЧЕХОЛ ИЗ КАРБОНА — AIRPODS PRO",
+  "category": "cases",
+  "order": 9,
+  "price": 35000,
+  "images": [
+    "../../assets/products/chehol-iz-karbona-airpods-pro/01.jpg",
+    "../../assets/products/chehol-iz-karbona-airpods-pro/02.jpg",
+    "../../assets/products/chehol-iz-karbona-airpods-pro/03.jpg"
+  ],
+  "description": [
+    {
+      "text": "Эксклюзивный ультра-тонкий чехол из 100% углеволокна для Ваших AirPods Pro."
+    },
+    {
+      "text": "Неощутимый вес и толщина, идеальное финишное покрытие и безупречный карбон в Вашем кармане."
+    },
+    {
+      "title": "Корпус",
+      "text": "100% премиальное углеволокно G.Angeloni (Италия)"
+    },
+    {
+      "title": "Покрытие",
+      "text": "автомобильный высокоглянцевый или матовый лак"
+    },
+    {
+      "title": "Толщина",
+      "text": "0,6 мм."
+    }
+  ],
+  "options": [],
+  "variants": [],
+  "extras": [],
+  "oldPath": "441927944952-chehol-iz-karbona-airpods-pro"
+}

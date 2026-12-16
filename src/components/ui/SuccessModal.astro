@@ -1,0 +1,88 @@
+---
+// Подяка після відправки заявки; відкриває showSuccess() зі scripts/order.ts, клік на фон обробляє Dialog.astro
+import { getEntry } from 'astro:content';
+import Button from './Button.astro';
+
+const { ui } = (await getEntry('site', 'main'))!.data;
+---
+
+<dialog class="success" data-dialog="success" aria-labelledby="success-text">
+  <form class="success__box" method="dialog">
+    <p id="success-text">{ui.order.success}</p>
+    <Button type="submit" data-ok>{ui.order.ok}</Button>
+    <button class="success__close" aria-label={ui.close}>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
+    </button>
+  </form>
+</dialog>
+
+<style>
+  .success {
+    width: min(100% - 2 * var(--gutter), 28rem);
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+    color: var(--color-text);
+  }
+
+  .success::backdrop {
+    background: var(--color-overlay);
+    backdrop-filter: blur(6px);
+  }
+
+  .success__box {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    gap: var(--space-lg);
+    padding: var(--space-2xl) var(--space-lg) var(--space-xl);
+    text-align: center;
+  }
+
+  .success p {
+    font-size: var(--fs-lg);
+    font-weight: 600;
+    text-wrap: balance;
+  }
+
+  .success__box :global(.btn) {
+    min-width: 12rem;
+  }
+
+  .success__close {
+    position: absolute;
+    top: var(--space-md);
+    right: var(--space-md);
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0;
+    border: 1px solid var(--color-line);
+    border-radius: 50%;
+    background: none;
+    color: var(--color-text);
+    cursor: pointer;
+  }
+
+  .success__close svg {
+    width: 1.125rem;
+    stroke: currentColor;
+    stroke-width: 1.6;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .success[open],
+    .success[open]::backdrop {
+      animation: success-in 0.3s var(--ease-out);
+    }
+  }
+
+  @keyframes success-in {
+    from {
+      opacity: 0;
+      transform: scale(0.94);
+    }
+  }
+</style>

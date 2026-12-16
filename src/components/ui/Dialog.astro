@@ -1,0 +1,121 @@
+---
+// Вікно на весь екран (пошук) або панель справа (кошик)
+import { getEntry } from 'astro:content';
+
+interface Props {
+  name: string;
+  title: string;
+  side?: boolean;
+}
+const { name, title, side = false } = Astro.props;
+const { ui } = (await getEntry('site', 'main'))!.data;
+---
+
+<dialog class:list={['dialog', side && 'dialog--side']} data-dialog={name} aria-labelledby={`${name}-title`}>
+  <div class="dialog__box">
+    <header class="dialog__head">
+      <h2 id={`${name}-title`}>{title}</h2>
+      <form method="dialog">
+        <button class="dialog__close" aria-label={ui.close}>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
+        </button>
+      </form>
+    </header>
+    <slot />
+  </div>
+</dialog>
+
+<style>
+  .dialog {
+    width: min(100% - 2 * var(--gutter), 45rem);
+    max-width: none;
+    max-height: calc(100dvh - 2 * var(--gutter));
+    margin: var(--gutter) auto auto;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+    color: var(--color-text);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .dialog--side {
+    width: min(100%, 30rem);
+    height: 100dvh;
+    max-height: none;
+    margin: 0 0 0 auto;
+    border-radius: 0;
+  }
+
+  .dialog::backdrop {
+    background: var(--color-overlay);
+    backdrop-filter: blur(6px);
+  }
+
+  .dialog__box {
+    display: grid;
+    gap: var(--space-lg);
+    padding: var(--space-lg);
+  }
+
+  .dialog__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .dialog__head h2 {
+    font: 700 var(--fs-h3) / 1.1 var(--font-heading);
+    text-transform: uppercase;
+  }
+
+  .dialog__close {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0;
+    border: 1px solid var(--color-line);
+    border-radius: 50%;
+    background: none;
+    color: var(--color-text);
+    cursor: pointer;
+  }
+
+  .dialog__close svg {
+    width: 1.125rem;
+    stroke: currentColor;
+    stroke-width: 1.6;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .dialog[open] {
+      animation: dialog-in 0.35s var(--ease-out);
+    }
+
+    .dialog--side[open] {
+      animation-name: panel-in;
+    }
+  }
+
+  @keyframes dialog-in {
+    from {
+      opacity: 0;
+      transform: translateY(-1rem);
+    }
+  }
+
+  @keyframes panel-in {
+    from {
+      transform: translateX(100%);
+    }
+  }
+</style>
+
+<script>
+  // Клік повз вікно закриває його
+  document.querySelectorAll<HTMLDialogElement>('dialog[data-dialog]').forEach((d) =>
+    d.addEventListener('click', (e) => e.target === d && d.close()),
+  );
+</script>

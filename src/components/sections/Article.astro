@@ -1,0 +1,32 @@
+---
+import SectionTitle from '../ui/SectionTitle.astro';
+
+interface Props {
+  title: string;
+}
+---
+
+<section class="page">
+  <div class="container">
+    <SectionTitle as="h1">{Astro.props.title}</SectionTitle>
+    <div class="article"><slot /></div>
+  </div>
+</section>
+
+<style>
+  .article {
+    max-width: 75ch;
+    overflow-wrap: anywhere;
+    color: var(--color-text-muted);
+  }
+
+  .article :global(:is(h2, h3)) {
+    margin: var(--space-xl) 0 var(--space-sm);
+    font: 600 var(--fs-h3) / 1.1 var(--font-heading);
+    color: var(--color-text);
+  }
+
+  .article :global(:is(p, ul, ol)) {
+    margin: 0 0 var(--space-md);
+  }
+</style>

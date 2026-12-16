@@ -1,0 +1,119 @@
+---
+// Літери «розгортаються» як складений папір (ефект Fold Text з React Bits, переписаний на GSAP без React)
+interface Props {
+  text: string;
+  as?: 'h1' | 'h2' | 'p' | 'span';
+  class?: string;
+  duration?: number;
+  stagger?: number;
+  delay?: number;
+}
+const { text, as: Tag = 'span', class: cls, duration = 0.9, stagger = 0.06, delay = 0.2 } = Astro.props;
+const words = text.split(/\s+/).filter(Boolean);
+---
+
+<Tag class:list={['fold', cls]} data-fold data-duration={duration} data-stagger={stagger} data-delay={delay}>
+  <span class="visually-hidden">{text}</span>
+  <span aria-hidden="true">
+    {
+      words.map((word, i) => (
+        <>
+          <span class="fold__word">
+            {Array.from(word).map((char) => (
+              <span class="fold__seg">
+                <span class="fold__piece" data-char={char}>
+                  {char}
+                </span>
+              </span>
+            ))}
+          </span>
+          {i < words.length - 1 && ' '}
+        </>
+      ))
+    }
+  </span>
+</Tag>
+
+<style>
+  .fold {
+    display: block;
+  }
+
+  .fold__word {
+    display: inline-block;
+    white-space: nowrap;
+  }
+
+  .fold__seg {
+    display: inline-block;
+    perspective: 700px;
+  }
+
+  .fold__piece {
+    position: relative;
+    display: inline-block;
+    transform-origin: 50% 0%;
+    backface-visibility: hidden;
+  }
+
+  /* Тінь на «згині» — накладений текст з градієнтом, прозорість керується з JS */
+  .fold__piece::after {
+    content: attr(data-char);
+    position: absolute;
+    inset: 0;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    background: linear-gradient(180deg, rgb(0 0 0 / 0.6), rgb(0 0 0 / 0.2) 42%, rgb(255 255 255 / 0.3));
+    -webkit-background-clip: text;
+    background-clip: text;
+    opacity: var(--crease, 0);
+    pointer-events: none;
+  }
+
+  :global(.js-motion) .fold__piece {
+    opacity: 0;
+  }
+</style>
+
+<script>
+  import { gsap } from '../../scripts/gsap';
+  import { onPageReady } from '../../scripts/ready';
+
+  const FOLD_ANGLE = 92;
+  const CREASE = 0.55;
+
+  onPageReady(() => gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
+    const tweens = Array.from(document.querySelectorAll<HTMLElement>('[data-fold]')).map((root) => {
+      const pieces = Array.from(root.querySelectorAll<HTMLElement>('.fold__piece'));
+      const { duration = '0.9', stagger = '0.06', delay = '0.2' } = root.dataset;
+      const ease = gsap.parseEase('power3.out');
+      const state = pieces.map(() => ({ t: 0 }));
+
+      const render = () =>
+        state.forEach(({ t }, i) => {
+          const p = ease(t);
+          const el = pieces[i];
+          el.style.transform = `rotateX(${-(1 - p) * FOLD_ANGLE}deg)`;
+          el.style.opacity = String(p);
+          el.style.setProperty('--crease', String(CREASE * (1 - p)));
+        });
+
+      render();
+      const tween = gsap.to(state, {
+        t: 1,
+        ease: 'none',
+        duration: Number(duration),
+        stagger: Number(stagger),
+        delay: Number(delay),
+        onUpdate: render,
+      });
+      return { tween, pieces };
+    });
+
+    return () =>
+      tweens.forEach(({ tween, pieces }) => {
+        tween.kill();
+        pieces.forEach((el) => el.removeAttribute('style'));
+      });
+  }));
+</script>

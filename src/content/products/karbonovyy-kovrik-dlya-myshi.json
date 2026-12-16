@@ -1,0 +1,55 @@
+{
+  "title": "КАРБОНОВЫЙ КОВРИК ДЛЯ МЫШИ",
+  "category": "office",
+  "order": 6,
+  "price": 45000,
+  "images": [
+    "../../assets/products/karbonovyy-kovrik-dlya-myshi/01.jpg",
+    "../../assets/products/karbonovyy-kovrik-dlya-myshi/02.jpg",
+    "../../assets/products/karbonovyy-kovrik-dlya-myshi/03.jpg"
+  ],
+  "description": [
+    {
+      "text": "Практичный и устойчивый к потёртостям аксессуар для каждого, кто ценит детали в работе. Стильный, строгий и уникальный — наш коврик из углеткани есть в нескольких размерах: выбирайте подходящий к своему письменному столу."
+    },
+    {
+      "title": "Материал",
+      "text": "премиальное углеволокно GAngeloni (Италия)"
+    },
+    {
+      "title": "Вес",
+      "text": "100 г."
+    }
+  ],
+  "options": [
+    {
+      "name": "Размер",
+      "values": [
+        {
+          "value": "S – 180 х 230 мм"
+        },
+        {
+          "value": "M – 200 х 300 мм"
+        }
+      ]
+    }
+  ],
+  "variants": [
+    {
+      "values": [
+        "S – 180 х 230 мм"
+      ],
+      "price": 45000,
+      "image": 0
+    },
+    {
+      "values": [
+        "M – 200 х 300 мм"
+      ],
+      "price": 55000,
+      "image": 0
+    }
+  ],
+  "extras": [],
+  "oldPath": "839457608852-karbonovii-kovrik-dlya-mishi"
+}

@@ -1,0 +1,55 @@
+{
+  "title": "РАМКА ДЛЯ ГОСНОМЕРА АВТОМОБИЛЯ ИЗ КОВАНОГО КАРБОНА",
+  "category": "auto",
+  "order": 2,
+  "price": 100000,
+  "images": [
+    "../../assets/products/ramka-dlya-gosnomera-avtomobilya-iz-kovanogo-karbona/01.jpg",
+    "../../assets/products/ramka-dlya-gosnomera-avtomobilya-iz-kovanogo-karbona/02.jpg",
+    "../../assets/products/ramka-dlya-gosnomera-avtomobilya-iz-kovanogo-karbona/03.jpg",
+    "../../assets/products/ramka-dlya-gosnomera-avtomobilya-iz-kovanogo-karbona/04.jpg"
+  ],
+  "description": [
+    {
+      "title": "СТОИМОСТЬ УКАЗАНА ЗА КОМПЛЕКТ 2шт.",
+      "text": "Рамка для госномера автомобиля из кованого карбона РУЧНОЙ РАБОТЫ. Особенный аксессуар для Вашего любимого авто, раскрывающий его образ и подчеркивающее особенности дизайна."
+    },
+    {
+      "title": "Возможность нанесения индивидуальной графики на нижнюю панель"
+    },
+    {
+      "title": "Корпус",
+      "text": "100% кованый карбон ручной работы"
+    },
+    {
+      "title": "Покрытие",
+      "text": "автомобильный высокоглянцевый или матовый лак"
+    },
+    {
+      "title": "Размеры",
+      "text": "54 x 14 см."
+    },
+    {
+      "title": "Вес",
+      "text": "100 г."
+    }
+  ],
+  "options": [],
+  "variants": [],
+  "extras": [
+    {
+      "name": "Выбрать дизайн",
+      "values": [
+        {
+          "label": "Без печати",
+          "price": 0
+        },
+        {
+          "label": "Гальваническое золочение/серебрение (+15 000 ₸)",
+          "price": 15000
+        }
+      ]
+    }
+  ],
+  "oldPath": "808016680492-ramka-dlya-gosnomera-avtomobilya-iz-kova"
+}

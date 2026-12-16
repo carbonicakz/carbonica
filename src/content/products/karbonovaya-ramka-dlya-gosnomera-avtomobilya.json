@@ -1,0 +1,55 @@
+{
+  "title": "КАРБОНОВАЯ РАМКА ДЛЯ ГОСНОМЕРА АВТОМОБИЛЯ",
+  "category": "auto",
+  "order": 1,
+  "price": 90000,
+  "images": [
+    "../../assets/products/karbonovaya-ramka-dlya-gosnomera-avtomobilya/01.jpg",
+    "../../assets/products/karbonovaya-ramka-dlya-gosnomera-avtomobilya/02.jpg",
+    "../../assets/products/karbonovaya-ramka-dlya-gosnomera-avtomobilya/03.jpg",
+    "../../assets/products/karbonovaya-ramka-dlya-gosnomera-avtomobilya/04.jpg"
+  ],
+  "description": [
+    {
+      "title": "СТОИМОСТЬ УКАЗАНА ЗА КОМПЛЕКТ 2шт.",
+      "text": "Карбоновая рамка для госномера автомобиля. Особенный аксессуар для Вашего любимого авто, раскрывающий его образ и подчеркивающее особенности дизайна."
+    },
+    {
+      "title": "Возможность нанесения индивидуальной графики на нижнюю панель"
+    },
+    {
+      "title": "Корпус",
+      "text": "Премиальное углеволокно G.Angeloni (Италия)"
+    },
+    {
+      "title": "Покрытие",
+      "text": "автомобильный высокоглянцевый или матовый лак"
+    },
+    {
+      "title": "Размеры",
+      "text": "54 x 14 см."
+    },
+    {
+      "title": "Вес",
+      "text": "100 г."
+    }
+  ],
+  "options": [],
+  "variants": [],
+  "extras": [
+    {
+      "name": "Выбрать дизайн",
+      "values": [
+        {
+          "label": "Без печати",
+          "price": 0
+        },
+        {
+          "label": "Гальваническое золочение/серебрение (+15 000 ₸)",
+          "price": 15000
+        }
+      ]
+    }
+  ],
+  "oldPath": "485890163732-karbonovaya-ramka-dlya-gosnomera-avtomob"
+}

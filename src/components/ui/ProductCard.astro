@@ -1,0 +1,93 @@
+---
+import { getEntry } from 'astro:content';
+import Media from './Media.astro';
+import { formatPrice } from '../../lib/price';
+import { priceRange, productPath, type Product } from '../../lib/products';
+import { url } from '../../lib/url';
+
+interface Props {
+  product: Product;
+}
+const { product } = Astro.props;
+const { title, note, images } = product.data;
+const { currency, ui } = (await getEntry('site', 'main'))!.data;
+const { min, varies } = priceRange(product);
+---
+
+<a class="product" href={url(productPath(product))}>
+  <span class="product__media">
+    <Media src={images[0]} alt={title} sizes="(min-width: 64em) 380px, (min-width: 30em) 50vw, 100vw" />
+  </span>
+  <span class="product__title">{title}{note && <small>{note}</small>}</span>
+  <span class="product__price">{varies && `${ui.product.from} `}{formatPrice(min, currency)}</span>
+</a>
+
+<style>
+  .product {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    gap: var(--space-xs);
+    height: 100%;
+    padding-bottom: var(--space-lg);
+    overflow: hidden;
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+    text-decoration: none;
+    transition: background-color var(--transition);
+  }
+
+  .product:hover {
+    background: var(--color-surface-2);
+  }
+
+  .product:focus-visible {
+    outline: 2px solid var(--color-text);
+    outline-offset: 3px;
+  }
+
+  .product__media {
+    aspect-ratio: 1;
+    margin-bottom: var(--space-xs);
+    overflow: hidden;
+    background: var(--color-light);
+  }
+
+  .product__media :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s var(--ease-out);
+  }
+
+  .product:hover .product__media :global(img) {
+    transform: scale(1.04);
+  }
+
+  .product__title,
+  .product__price {
+    padding-inline: var(--space-lg);
+  }
+
+  .product__title {
+    font-size: var(--fs-lg);
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  .product__title small {
+    display: block;
+    font-size: var(--fs-sm);
+    font-weight: 400;
+    color: var(--color-text-muted);
+  }
+
+  .product__price {
+    color: var(--color-text-muted);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .product__media :global(img) {
+      transition: none;
+    }
+  }
+</style>

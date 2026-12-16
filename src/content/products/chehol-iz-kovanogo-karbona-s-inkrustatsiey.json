@@ -1,0 +1,143 @@
+{
+  "title": "ЧЕХОЛ ИЗ КОВАНОГО КАРБОНА С ИНКРУСТАЦИЕЙ",
+  "category": "cases",
+  "order": 3,
+  "price": 85000,
+  "sku": "SKU0001-10-110-210-310-410-53",
+  "images": [
+    "../../assets/products/chehol-iz-kovanogo-karbona-s-inkrustatsiey/01.jpg",
+    "../../assets/products/chehol-iz-kovanogo-karbona-s-inkrustatsiey/02.jpg",
+    "../../assets/products/chehol-iz-kovanogo-karbona-s-inkrustatsiey/03.jpg"
+  ],
+  "description": [
+    {
+      "text": "Роскошный ультра-тонкий чехол из кованого карбона ручной работы.\nТочная посадка и подгонка каждого элемента. Неощутимая толщина и вес.\nЧехол из кованого карбона — наш флагманский продукт, полностью ручной работы. Каждое вкрапление этого потрясающего узора выкладывается вручную нашими специалистами, создавая уникальный рисунок, который невозможно повторить ни в одном другом изделии. Уникальный аксессуар, разительно отличающийся от всех чехлов, что вы видели ранее."
+    },
+    {
+      "title": "Корпус",
+      "text": "100% кованый карбон с золотыми вкраплениями"
+    },
+    {
+      "title": "Покрытие",
+      "text": "автомобильный высокоглянцевый или матовый лак"
+    },
+    {
+      "title": "Толщина",
+      "text": "0,6 мм."
+    },
+    {
+      "title": "Вес",
+      "text": "17 г."
+    }
+  ],
+  "options": [
+    {
+      "name": "Цвет",
+      "values": [
+        {
+          "value": "Forged Inlaid",
+          "color": "#b900d1"
+        }
+      ]
+    },
+    {
+      "name": "Модель",
+      "values": [
+        {
+          "value": "14 Pro"
+        },
+        {
+          "value": "14 Pro Max"
+        },
+        {
+          "value": "15 Pro"
+        },
+        {
+          "value": "15 Pro Max"
+        },
+        {
+          "value": "16 Pro"
+        },
+        {
+          "value": "16 Pro Max"
+        }
+      ]
+    }
+  ],
+  "variants": [
+    {
+      "values": [
+        "Forged Inlaid",
+        "14 Pro"
+      ],
+      "price": 85000,
+      "sku": "SKU0001-10-110-210-310-410-53",
+      "image": 0
+    },
+    {
+      "values": [
+        "Forged Inlaid",
+        "14 Pro Max"
+      ],
+      "price": 85000,
+      "sku": "SKU0001-10-110-210-310-410-54",
+      "image": 0
+    },
+    {
+      "values": [
+        "Forged Inlaid",
+        "15 Pro"
+      ],
+      "price": 85000,
+      "sku": "SKU0001-10-110-210-310-410-55",
+      "image": 0
+    },
+    {
+      "values": [
+        "Forged Inlaid",
+        "15 Pro Max"
+      ],
+      "price": 85000,
+      "sku": "SKU0001-10-110-210-310-410-56",
+      "image": 0
+    },
+    {
+      "values": [
+        "Forged Inlaid",
+        "16 Pro"
+      ],
+      "price": 85000,
+      "sku": "SKU0001-10-110-210-310-410-57",
+      "image": 0
+    },
+    {
+      "values": [
+        "Forged Inlaid",
+        "16 Pro Max"
+      ],
+      "price": 85000,
+      "sku": "SKU0001-10-110-210-310-410-58",
+      "image": 0
+    }
+  ],
+  "extras": [
+    {
+      "name": "Выбрать дизайн",
+      "values": [
+        {
+          "label": "Без печати",
+          "price": 0
+        },
+        {
+          "label": "Ультрафиолетовая печать (+5000 ₸)",
+          "price": 5000
+        },
+        {
+          "label": "Гальваническое золочение/серебрение (+15 000 ₸)",
+          "price": 15000
+        }
+      ]
+    }
+  ],
+  "oldPath": "227726179892-chehol-iz-kovanogo-karbona-s-inkrustatsi"
+}

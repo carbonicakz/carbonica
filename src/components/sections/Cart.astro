@@ -1,0 +1,274 @@
+---
+import { getEntry } from 'astro:content';
+import Dialog from '../ui/Dialog.astro';
+import Button from '../ui/Button.astro';
+import PhoneField from '../ui/PhoneField.astro';
+import FormStatus from '../ui/FormStatus.astro';
+import { url } from '../../lib/url';
+
+const { ui } = (await getEntry('site', 'main'))!.data;
+const t = ui.cart;
+const consent = (await getEntry('home', 'custom'))!.data.form;
+---
+
+<Dialog name="cart" title={t.title} side>
+  <div class="cart" data-cart data-intro={ui.order.cart} data-total={t.total}>
+    <p class="cart__empty" data-empty>{t.empty}</p>
+
+    <div class="cart__full" data-full hidden>
+      <ul class="cart__list" data-list></ul>
+      <p class="cart__total">{t.total}: <strong data-sum></strong></p>
+
+      <form class="cart__form" data-checkout>
+        <label>
+          <span class="visually-hidden">{t.name}</span>
+          <input class="field" name="name" autocomplete="name" placeholder={t.name} data-label={t.name} required />
+        </label>
+        <PhoneField id="cart-phone" label={t.phone} />
+        <fieldset class="cart__contact">
+          <legend>{t.contact}</legend>
+          {
+            t.contacts.map((c, i) => (
+              <label>
+                <input type="radio" name="contact" value={c} data-label={t.contact} checked={i === 0} /> {c}
+              </label>
+            ))
+          }
+        </fieldset>
+        <Button type="submit">{t.submit}</Button>
+        {
+          consent && (
+            <p class="cart__note">
+              {t.consent} <a href={url(consent.consentLink.href)}>{consent.consentLink.label}</a>
+            </p>
+          )
+        }
+        <FormStatus opened={t.sent} />
+      </form>
+      <button class="cart__clear" type="button" data-clear>{t.clear}</button>
+    </div>
+
+    <template data-row>
+      <li class="row">
+        <img class="row__img" alt="" width="72" height="72" />
+        <div class="row__body">
+          <a class="row__title"></a>
+          <p class="row__details"></p>
+          <div class="row__foot">
+            <button type="button" data-less aria-label={t.less}>−</button>
+            <span data-qty></span>
+            <button type="button" data-more aria-label={t.more}>+</button>
+            <span class="row__price"></span>
+          </div>
+        </div>
+        <button class="row__remove" type="button" data-remove aria-label={t.remove}>×</button>
+      </li>
+    </template>
+  </div>
+</Dialog>
+
+<style>
+  .cart__empty,
+  .cart__note {
+    color: var(--color-text-muted);
+  }
+
+  .cart__full {
+    display: grid;
+    gap: var(--space-lg);
+  }
+
+  .cart [hidden] {
+    display: none;
+  }
+
+  .cart__list {
+    display: grid;
+    gap: var(--space-md);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .row {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: var(--space-md);
+    padding-bottom: var(--space-md);
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  .row__img {
+    width: 4.5rem;
+    height: 4.5rem;
+    object-fit: cover;
+    border-radius: var(--radius-sm);
+    background: var(--color-light);
+  }
+
+  .row__body {
+    display: grid;
+    gap: var(--space-2xs);
+    min-width: 0;
+  }
+
+  .row__title {
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .row__details,
+  .cart__note {
+    font-size: var(--fs-sm);
+    white-space: pre-line;
+    color: var(--color-text-muted);
+  }
+
+  .cart__note {
+    text-align: center;
+    white-space: normal;
+  }
+
+  .row__foot {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+  }
+
+  .row__foot button {
+    width: 2rem;
+    height: 2rem;
+    padding: 0;
+    border: 1px solid var(--color-line);
+    border-radius: 50%;
+    background: none;
+    color: var(--color-text);
+    cursor: pointer;
+  }
+
+  .row__price {
+    margin-left: auto;
+    font-weight: 600;
+  }
+
+  .row__remove {
+    align-self: start;
+    width: 2rem;
+    height: 2rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    font-size: var(--fs-h3);
+    line-height: 1;
+    color: var(--color-text-muted);
+    cursor: pointer;
+  }
+
+  .cart__total {
+    font-size: var(--fs-lg);
+    text-align: right;
+  }
+
+  .cart__form {
+    display: grid;
+    gap: var(--space-sm);
+  }
+
+  .cart__contact {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs) var(--space-lg);
+    margin: 0;
+    padding: var(--space-xs) 0;
+    border: 0;
+  }
+
+  .cart__contact legend {
+    padding: 0;
+    font-size: var(--fs-sm);
+    color: var(--color-text-muted);
+  }
+
+  .cart__contact input {
+    accent-color: var(--color-accent);
+  }
+
+  .cart__clear {
+    justify-self: center;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: var(--fs-sm);
+    text-decoration: underline;
+    color: var(--color-text-muted);
+    cursor: pointer;
+  }
+</style>
+
+<script>
+  import { CART_EVENT, clearCart, getCart, setQty } from '../../scripts/cart';
+  import { formLines, showSuccess, submitOrder } from '../../scripts/order';
+  import { formatPrice } from '../../lib/price';
+
+  const root = document.querySelector<HTMLElement>('[data-cart]')!;
+  const $ = <T extends HTMLElement>(s: string, from: ParentNode = root) => from.querySelector<T>(s)!;
+  const price = (n: number) => formatPrice(n, document.body.dataset.currency);
+  const total = () => getCart().reduce((sum, i) => sum + i.price * i.qty, 0);
+
+  function render() {
+    const items = getCart();
+    const count = items.reduce((n, i) => n + i.qty, 0);
+    document.querySelectorAll<HTMLElement>('[data-cart-count]').forEach((el) => {
+      el.textContent = String(count);
+      el.hidden = !count;
+    });
+    $('[data-empty]').hidden = count > 0;
+    $('[data-full]').hidden = !count;
+    $('[data-sum]').textContent = price(total());
+
+    $('[data-list]').replaceChildren(
+      ...items.map((item) => {
+        const row = $<HTMLTemplateElement>('[data-row]').content.cloneNode(true) as DocumentFragment;
+        $<HTMLImageElement>('img', row).src = item.image;
+        const link = $<HTMLAnchorElement>('.row__title', row);
+        link.textContent = item.title;
+        link.href = new URL(item.href, location.origin).pathname;
+        $('.row__details', row).textContent = item.details.join('\n');
+        $('[data-qty]', row).textContent = String(item.qty);
+        $('.row__price', row).textContent = price(item.price * item.qty);
+        $('[data-less]', row).onclick = () => setQty(item.key, item.qty - 1);
+        $('[data-more]', row).onclick = () => setQty(item.key, item.qty + 1);
+        $('[data-remove]', row).onclick = () => setQty(item.key, 0);
+        return row;
+      }),
+    );
+  }
+
+  document.addEventListener(CART_EVENT, () => {
+    $('[data-status]').hidden = true;
+    render();
+  });
+  $('[data-clear]').onclick = clearCart;
+
+  $<HTMLFormElement>('[data-checkout]').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const form = e.currentTarget as HTMLFormElement;
+    const items = getCart();
+    const lines = items.flatMap((i, n) => [
+      `${n + 1}. ${i.title} × ${i.qty} — ${price(i.price * i.qty)}`,
+      ...i.details.map((d) => `   ${d}`),
+    ]);
+    const text = [root.dataset.intro, '', ...lines, '', `${root.dataset.total}: ${price(total())}`, '', ...formLines(form)];
+    const order = {
+      type: 'order' as const,
+      items: items.map(({ title, details, qty, price }) => ({ title, options: details.join(', '), qty, price })),
+      total: total(),
+    };
+    if (!(await submitOrder(form, order, text.join('\n')))) return;
+    clearCart();
+    root.closest('dialog')!.close();
+    showSuccess();
+  });
+
+  render();
+</script>

@@ -1,0 +1,12 @@
+---
+// Старі адреси товарів з Tilda → нові сторінки
+import { getProducts, productPath } from '../../../../lib/products';
+import { url } from '../../../../lib/url';
+
+export const getStaticPaths = async () =>
+  (await getProducts())
+    .filter((p) => p.data.oldPath)
+    .map((p) => ({ params: { category: p.data.category.id, old: p.data.oldPath }, props: { to: productPath(p) } }));
+
+return Astro.redirect(url(Astro.props.to), 301);
+---

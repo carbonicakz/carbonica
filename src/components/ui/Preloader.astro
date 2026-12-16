@@ -1,0 +1,62 @@
+---
+// Прелоадер як на сайті в Tilda: темний екран з анімованим логотипом, плавно зникає після завантаження
+import { getEntry } from 'astro:content';
+import { url } from '../../lib/url';
+
+const { preloader } = (await getEntry('site', 'main'))!.data;
+---
+
+<div class="preloader" aria-hidden="true">
+  <img src={url(preloader.image)} alt="" width="212" height="212" />
+</div>
+
+<style>
+  .preloader {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: grid;
+    place-items: center;
+    background: var(--color-preloader);
+    transition: opacity 1s ease-in-out 0.35s;
+  }
+
+  .preloader img {
+    width: 212px;
+    height: auto;
+  }
+
+  :global(.is-ready) .preloader {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  :global(html:not(.is-ready)) {
+    overflow: hidden;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .preloader {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  import { READY_EVENT } from '../../scripts/ready';
+
+  const NORMAL_DELAY = 1500; // після повного завантаження
+  const FALLBACK_DELAY = 3000; // аварійно, якщо щось довго вантажиться
+
+  let done = false;
+  const finish = () => {
+    if (done) return;
+    done = true;
+    document.documentElement.classList.add('is-ready');
+    document.dispatchEvent(new Event(READY_EVENT));
+  };
+
+  if (document.readyState === 'complete') setTimeout(finish, NORMAL_DELAY);
+  else window.addEventListener('load', () => setTimeout(finish, NORMAL_DELAY), { once: true });
+  setTimeout(finish, FALLBACK_DELAY);
+</script>

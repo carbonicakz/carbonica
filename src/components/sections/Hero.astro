@@ -1,0 +1,145 @@
+---
+import { getEntry } from 'astro:content';
+import FoldText from '../ui/FoldText.astro';
+import Button from '../ui/Button.astro';
+import { url } from '../../lib/url';
+
+const hero = (await getEntry('home', 'hero'))!.data;
+---
+
+<section class="hero">
+  {
+    hero.video && (
+      <video class="hero__video" autoplay muted loop playsinline preload="auto" aria-hidden="true">
+        <source src={url(hero.video)} type="video/mp4" />
+      </video>
+    )
+  }
+  <div class="hero__shade" aria-hidden="true"></div>
+
+  <div class="container hero__content">
+    <FoldText as="h1" text={hero.title} class="hero__title" />
+    {hero.subtitle && <p class="hero__subtitle" data-hero-fade>{hero.subtitle}</p>}
+    {
+      hero.cta && (
+        <div data-hero-fade>
+          <Button href={hero.cta.href} arrow>
+            {hero.cta.label}
+          </Button>
+        </div>
+      )
+    }
+  </div>
+
+  <span class="hero__scroll" aria-hidden="true"></span>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-height: 100svh;
+    overflow: hidden;
+    background: var(--color-surface);
+    text-align: center;
+  }
+
+  .hero__video,
+  .hero__shade {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .hero__video {
+    object-fit: cover;
+  }
+
+  .hero__shade {
+    background:
+      radial-gradient(ellipse at center, transparent 0%, var(--color-overlay) 70%),
+      linear-gradient(to bottom, transparent 60%, var(--color-bg));
+  }
+
+  .hero__content {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    gap: var(--space-lg);
+    padding-block: calc(var(--header-h) + var(--space-xl)) var(--space-2xl);
+  }
+
+  .hero__content :global(.hero__title) {
+    font: 600 var(--fs-display) / 1 var(--font-display);
+    letter-spacing: 0.02em;
+    text-shadow: 0 0.1em 0.6em rgb(0 0 0 / 0.25);
+  }
+
+  .hero__subtitle {
+    max-width: 44ch;
+    text-wrap: balance;
+    font-size: var(--fs-lg);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-text);
+    opacity: 0.85;
+  }
+
+  /* Індикатор прокрутки */
+  .hero__scroll {
+    position: absolute;
+    bottom: var(--space-lg);
+    left: 50%;
+    width: 1px;
+    height: 3rem;
+    overflow: hidden;
+    background: rgb(255 255 255 / 0.2);
+  }
+
+  .hero__scroll::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--color-text);
+    animation: scroll-hint 2s var(--ease-out) infinite;
+  }
+
+  @keyframes scroll-hint {
+    from {
+      transform: translateY(-100%);
+    }
+    to {
+      transform: translateY(100%);
+    }
+  }
+
+  :global(.js-motion) [data-hero-fade] {
+    opacity: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero__scroll::after {
+      animation: none;
+    }
+  }
+</style>
+
+<script>
+  import { gsap } from '../../scripts/gsap';
+  import { onPageReady } from '../../scripts/ready';
+
+  const mm = gsap.matchMedia();
+  mm.add('(prefers-reduced-motion: no-preference)', () => {
+    // Підзаголовок і кнопка з'являються після прелоадера
+    gsap.set('[data-hero-fade]', { y: 30, opacity: 0 });
+    onPageReady(() => gsap.fromTo(
+      '[data-hero-fade]',
+      { y: 30, opacity: 0 },
+      { y: 0, opacity: 1, duration: 0.8, ease: 'power2.out', stagger: 0.15, delay: 0.9 },
+    ));
+    // Легкий паралакс відео при скролі
+    gsap.to('.hero__video', { yPercent: 12, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+  });
+</script>

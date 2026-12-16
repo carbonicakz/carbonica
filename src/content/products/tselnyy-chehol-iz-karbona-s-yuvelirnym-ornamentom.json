@@ -1,0 +1,216 @@
+{
+  "title": "ЦЕЛЬНЫЙ ЧЕХОЛ ИЗ КАРБОНА С ЮВЕЛИРНЫМ ОРНАМЕНТОМ",
+  "category": "cases",
+  "order": 6,
+  "price": 130000,
+  "sku": "SKU0001-1",
+  "images": [
+    "../../assets/products/tselnyy-chehol-iz-karbona-s-yuvelirnym-ornamentom/01.jpg",
+    "../../assets/products/tselnyy-chehol-iz-karbona-s-yuvelirnym-ornamentom/02.jpg",
+    "../../assets/products/tselnyy-chehol-iz-karbona-s-yuvelirnym-ornamentom/03.jpg",
+    "../../assets/products/tselnyy-chehol-iz-karbona-s-yuvelirnym-ornamentom/04.jpg",
+    "../../assets/products/tselnyy-chehol-iz-karbona-s-yuvelirnym-ornamentom/05.jpg",
+    "../../assets/products/tselnyy-chehol-iz-karbona-s-yuvelirnym-ornamentom/06.jpg"
+  ],
+  "description": [
+    {
+      "text": "Ювелирное серебро, тончайшая микронная лазерная резка в невесомом лакированном корпусе из настоящего карбона."
+    },
+    {
+      "text": "Carbonica представляет первую в истории бренда линейку ювелирных чехлов в цельном карбоновом корпусе.\nВыбор покрытия — прерогатива Клиента."
+    },
+    {
+      "text": "Ювелирные чехлы Carbonica доступны в исполнении с золотом (24k) и ювелирным серебром. В классическом и кованом карбоне ручной работы.\nПолигональный модульный орнамент ювелирной интеграции — наша дань памяти наследию бренда Vertu, символизировавшего роскошество уникальных материалов в прошлом."
+    },
+    {
+      "title": "Изделие доступно по ИНДИВИДУАЛЬНОМУ ЗАКАЗУ, в ограниченном тираже (всего – 100 шт.)"
+    },
+    {
+      "title": "Срок изготоввления ~10 рабочих дней."
+    },
+    {
+      "title": "Корпус",
+      "text": "100% карбон с ювелирной интеграцией"
+    },
+    {
+      "title": "Покрытие",
+      "text": "автомобильный высокоглянцевый или матовый лак"
+    },
+    {
+      "title": "Толщина",
+      "text": "0,6 мм."
+    },
+    {
+      "title": "Вес",
+      "text": "17 г."
+    }
+  ],
+  "options": [
+    {
+      "name": "Цвет",
+      "values": [
+        {
+          "value": "Gold",
+          "color": "#cca629"
+        },
+        {
+          "value": "Silver",
+          "color": "#d1d1d1"
+        }
+      ]
+    },
+    {
+      "name": "Модель",
+      "values": [
+        {
+          "value": "14 Pro"
+        },
+        {
+          "value": "14 Pro Max"
+        },
+        {
+          "value": "15 Pro"
+        },
+        {
+          "value": "15 Pro Max"
+        },
+        {
+          "value": "16 Pro"
+        },
+        {
+          "value": "16 Pro Max"
+        }
+      ]
+    }
+  ],
+  "variants": [
+    {
+      "values": [
+        "Gold",
+        "14 Pro"
+      ],
+      "price": 130000,
+      "sku": "SKU0001-1",
+      "image": 0
+    },
+    {
+      "values": [
+        "Gold",
+        "14 Pro Max"
+      ],
+      "price": 130000,
+      "sku": "SKU0001-2",
+      "image": 0
+    },
+    {
+      "values": [
+        "Gold",
+        "15 Pro"
+      ],
+      "price": 130000,
+      "sku": "SKU0001-3",
+      "image": 0
+    },
+    {
+      "values": [
+        "Gold",
+        "15 Pro Max"
+      ],
+      "price": 130000,
+      "sku": "SKU0001-4",
+      "image": 0
+    },
+    {
+      "values": [
+        "Gold",
+        "16 Pro"
+      ],
+      "price": 130000,
+      "sku": "SKU0001-5",
+      "image": 0
+    },
+    {
+      "values": [
+        "Gold",
+        "16 Pro Max"
+      ],
+      "price": 130000,
+      "sku": "SKU0001-6",
+      "image": 0
+    },
+    {
+      "values": [
+        "Silver",
+        "14 Pro"
+      ],
+      "price": 130000,
+      "sku": "SKU0001-7",
+      "image": 1
+    },
+    {
+      "values": [
+        "Silver",
+        "14 Pro Max"
+      ],
+      "price": 130000,
+      "sku": "SKU0001-8",
+      "image": 1
+    },
+    {
+      "values": [
+        "Silver",
+        "15 Pro"
+      ],
+      "price": 130000,
+      "sku": "SKU0001-9",
+      "image": 1
+    },
+    {
+      "values": [
+        "Silver",
+        "15 Pro Max"
+      ],
+      "price": 130000,
+      "sku": "SKU0001-10",
+      "image": 1
+    },
+    {
+      "values": [
+        "Silver",
+        "16 Pro"
+      ],
+      "price": 130000,
+      "sku": "SKU0001-10-11",
+      "image": 1
+    },
+    {
+      "values": [
+        "Silver",
+        "16 Pro Max"
+      ],
+      "price": 130000,
+      "sku": "SKU0001-10-12",
+      "image": 1
+    }
+  ],
+  "extras": [
+    {
+      "name": "Выбрать дизайн",
+      "values": [
+        {
+          "label": "Без печати",
+          "price": 0
+        },
+        {
+          "label": "Ультрафиолетовая печать (+5000 ₸)",
+          "price": 5000
+        },
+        {
+          "label": "Гальваническое золочение/серебрение (+15 000 ₸)",
+          "price": 15000
+        }
+      ]
+    }
+  ],
+  "oldPath": "310645088052-tselnii-chehol-iz-karbona-s-yuvelirnim-o"
+}

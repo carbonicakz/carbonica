@@ -1,0 +1,131 @@
+{
+  "main": {
+    "name": "CARBONICA",
+    "description": "Аксессуары из карбона: чехлы, аксессуары для авто, сумки и багаж, премиум подарки, товары для дома и офиса.",
+    "nav": [
+      {
+        "label": "Каталог",
+        "href": "/catalog/cases/"
+      },
+      {
+        "label": "Технология и материалы",
+        "href": "/technology/"
+      },
+      {
+        "label": "Оплата и доставка",
+        "href": "/payment/"
+      },
+      {
+        "label": "О нас",
+        "href": "/about/"
+      }
+    ],
+    "catalog": [
+      {
+        "label": "Карбоновые чехлы",
+        "href": "/catalog/cases/"
+      },
+      {
+        "label": "Аксессуары для авто",
+        "href": "/catalog/auto/"
+      },
+      {
+        "label": "Сумки и багаж",
+        "href": "/catalog/bags/"
+      },
+      {
+        "label": "Премиум подарки",
+        "href": "/catalog/gifts/"
+      },
+      {
+        "label": "Дом и офис",
+        "href": "/catalog/office/"
+      }
+    ],
+    "phone": {
+      "label": "+7 (777) 769-69-99",
+      "href": "tel:+77777696999"
+    },
+    "phoneNote": "Номер телефона для мессенджеров",
+    "socials": [
+      {
+        "label": "Instagram",
+        "href": "https://instagram.com/carbonica.kz",
+        "icon": "instagram"
+      },
+      {
+        "label": "WhatsApp",
+        "href": "https://wa.me/message/XDYFEEUQS3UTB1",
+        "icon": "whatsapp"
+      }
+    ],
+    "copyright": "Все права защищены. © 2026",
+    "preloader": {
+      "image": "/preloader.gif",
+      "alt": "Загрузка"
+    },
+    "orderWhatsapp": "77002806169",
+    "formsEndpoint": "https://script.google.com/macros/s/AKfycbzsqPqJrwz8of3HAbYd6EuJJnub5Arr-1LguI5KCa6Mhkum11AN0Ik19e8NQmDy05gX/exec",
+    "currency": "₸",
+    "ui": {
+      "menu": "Меню",
+      "close": "Закрыть",
+      "home": "Главная",
+      "search": {
+        "title": "Поиск",
+        "placeholder": "Название товара или категория",
+        "empty": "Ничего не найдено",
+        "error": "Поиск временно недоступен. Попробуйте позже."
+      },
+      "product": {
+        "sku": "Артикул",
+        "from": "от",
+        "add": "Добавить в корзину",
+        "added": "Добавлено",
+        "unavailable": "Нет в наличии",
+        "related": "Смотрите также",
+        "prev": "Предыдущее фото",
+        "next": "Следующее фото",
+        "photo": "Фото"
+      },
+      "phone": {
+        "required": "Укажите номер телефона",
+        "invalid": "Проверьте номер: введено неверное количество цифр"
+      },
+      "cart": {
+        "title": "Ваш заказ",
+        "open": "Корзина",
+        "empty": "Корзина пуста",
+        "total": "Итого",
+        "remove": "Удалить",
+        "less": "Меньше",
+        "more": "Больше",
+        "name": "Ваше имя",
+        "phone": "Номер телефона",
+        "contact": "Предпочитаемый способ связи",
+        "contacts": [
+          "WhatsApp",
+          "Telegram"
+        ],
+        "submit": "Заказать",
+        "consent": "Нажимая на кнопку «Заказать», вы соглашаетесь с",
+        "sent": "Заказ открыт в WhatsApp. Отправьте сообщение, чтобы мы его получили.",
+        "clear": "Очистить корзину"
+      },
+      "order": {
+        "cart": "Здравствуйте! Хочу оформить заказ:",
+        "custom": "Здравствуйте! Хочу заказать индивидуальный дизайн.",
+        "sending": "Отправка…",
+        "success": "Спасибо! Мы свяжемся с вами в ближайшее время",
+        "ok": "Хорошо",
+        "error": "Не удалось отправить заявку. Попробуйте ещё раз или напишите нам:",
+        "fallback": "Написать в WhatsApp"
+      },
+      "notFound": {
+        "title": "Страница не найдена",
+        "text": "Возможно, она переехала или больше не существует.",
+        "cta": "На главную"
+      }
+    }
+  }
+}

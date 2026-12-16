@@ -1,0 +1,202 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Media from './Media.astro';
+
+interface Props {
+  images: ImageMetadata[];
+  alt: string;
+  labels: Record<string, string>;
+}
+const { images, alt, labels } = Astro.props;
+---
+
+<div class="gallery" data-gallery>
+  <div class="gallery__frame">
+    <ul class="gallery__track">
+      {
+        images.map((src, i) => (
+          <li>
+            <Media
+              src={src}
+              alt={i ? `${alt} — ${labels.photo} ${i + 1}` : alt}
+              sizes="(min-width: 64em) 580px, 100vw"
+              eager={i === 0}
+            />
+          </li>
+        ))
+      }
+    </ul>
+    {
+      images.length > 1 && (
+        <>
+          <button class="gallery__nav" type="button" data-step="-1" aria-label={labels.prev}>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6" /></svg>
+          </button>
+          <button class="gallery__nav gallery__nav--next" type="button" data-step="1" aria-label={labels.next}>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6 6 6-6 6" /></svg>
+          </button>
+        </>
+      )
+    }
+  </div>
+  {
+    images.length > 1 && (
+      <ul class="gallery__thumbs">
+        {images.map((src, i) => (
+          <li>
+            <button type="button" data-go={i} aria-label={`${labels.photo} ${i + 1}`} aria-current={i ? undefined : 'true'}>
+              <Image src={src} alt="" width={160} />
+            </button>
+          </li>
+        ))}
+      </ul>
+    )
+  }
+</div>
+
+<style>
+  .gallery {
+    display: grid;
+    gap: var(--space-sm);
+    min-width: 0;
+  }
+
+  .gallery__frame {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius-md);
+  }
+
+  .gallery__track,
+  .gallery__thumbs {
+    display: flex;
+    margin: 0;
+    padding: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+    list-style: none;
+  }
+
+  .gallery__track {
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    background: var(--color-light);
+  }
+
+  .gallery__track li {
+    flex: 0 0 100%;
+    aspect-ratio: 1;
+    scroll-snap-align: start;
+  }
+
+  .gallery__track :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .gallery__nav {
+    position: absolute;
+    top: calc(50% - 1.375rem);
+    left: var(--space-sm);
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: var(--color-glass);
+    color: var(--color-text);
+    cursor: pointer;
+    transition: background-color var(--transition);
+  }
+
+  .gallery__nav:hover {
+    background: var(--color-accent);
+  }
+
+  .gallery__nav--next {
+    right: var(--space-sm);
+    left: auto;
+  }
+
+  .gallery__nav svg {
+    width: 1.5rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+  }
+
+  .gallery__thumbs {
+    gap: var(--space-xs);
+  }
+
+  .gallery__thumbs button {
+    width: 4.5rem;
+    height: 4.5rem;
+    padding: 0;
+    overflow: hidden;
+    border: 2px solid transparent;
+    border-radius: var(--radius-sm);
+    background: var(--color-light);
+    cursor: pointer;
+    opacity: 0.6;
+    transition: opacity var(--transition);
+  }
+
+  .gallery__thumbs button:hover,
+  .gallery__thumbs button[aria-current] {
+    opacity: 1;
+  }
+
+  .gallery__thumbs button[aria-current] {
+    border-color: var(--color-accent);
+  }
+
+  .gallery__thumbs img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+</style>
+
+<script>
+  // Прокрутка зі scroll-snap; фото варіанта відкриває подія gallery:go
+  document.querySelectorAll<HTMLElement>('[data-gallery]').forEach((root) => {
+    const track = root.querySelector<HTMLElement>('.gallery__track')!;
+    const thumbs = [...root.querySelectorAll<HTMLElement>('[data-go]')];
+    const count = track.children.length;
+    const calm = matchMedia('(prefers-reduced-motion: reduce)');
+    let current = 0;
+
+    function mark(i: number) {
+      current = i;
+      thumbs.forEach((t, n) => (n === i ? t.setAttribute('aria-current', 'true') : t.removeAttribute('aria-current')));
+      const strip = thumbs[i]?.closest<HTMLElement>('ul');
+      if (strip) strip.scrollLeft = thumbs[i].offsetLeft - strip.offsetLeft - strip.clientWidth / 2 + thumbs[i].offsetWidth / 2;
+    }
+
+    function go(i: number, smooth = true) {
+      const n = (i + count) % count;
+      track.scrollTo({ left: n * track.clientWidth, behavior: smooth && !calm.matches ? 'smooth' : 'instant' });
+      mark(n);
+    }
+
+    thumbs.forEach((t, i) => t.addEventListener('click', () => go(i, Math.abs(i - current) < 2)));
+    root
+      .querySelectorAll<HTMLElement>('[data-step]')
+      .forEach((b) => b.addEventListener('click', () => go(current + Number(b.dataset.step), true)));
+    root.addEventListener('gallery:go', (e) => go((e as CustomEvent<number>).detail, false));
+
+    let timer = 0;
+    track.addEventListener('scroll', () => {
+      clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        const i = Math.round(track.scrollLeft / track.clientWidth);
+        if (i !== current) mark(i);
+      }, 120);
+    });
+  });
+</script>

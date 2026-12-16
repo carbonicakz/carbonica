@@ -1,0 +1,37 @@
+{
+  "title": "ПОРТСИГАР-ХЬЮМИДОР ИЗ КАРБОНА",
+  "category": "gifts",
+  "order": 9,
+  "price": 55000,
+  "images": [
+    "../../assets/products/portsigar-hyumidor-iz-karbona/01.jpg",
+    "../../assets/products/portsigar-hyumidor-iz-karbona/02.jpg",
+    "../../assets/products/portsigar-hyumidor-iz-karbona/03.jpg",
+    "../../assets/products/portsigar-hyumidor-iz-karbona/04.jpg"
+  ],
+  "description": [
+    {
+      "text": "Портсигар из углеродного волокна, очень легкий и компактный, подходит для большинства карманов пальто."
+    },
+    {
+      "title": "Вмещает 3 сигары диаметром до 57 мм.",
+      "text": "Длинный футляр и крышка, регулируемые под разную длину сигар.\nДостаточно прочный, чтобы защитить сигары от падений и ударов."
+    },
+    {
+      "title": "Материал",
+      "text": "премиальное углеволокно GAngeloni (Италия)"
+    },
+    {
+      "title": "Прочный и легкий",
+      "text": "Не теряет формы и внешнего вида"
+    },
+    {
+      "title": "Вес",
+      "text": "5 г"
+    }
+  ],
+  "options": [],
+  "variants": [],
+  "extras": [],
+  "oldPath": "330648291032-portsigar-hyumidor-iz-karbona"
+}
