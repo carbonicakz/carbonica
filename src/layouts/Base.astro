@@ -41,6 +41,7 @@ const cover = await getImage({ src: image ?? defaultCover, width: Math.min((imag
     <meta property="og:site_name" content={site.name} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content={site.themeColor} />
+    {Object.entries(site.verification).map(([name, content]) => <meta name={name} content={content} />)}
     <link rel="icon" href={url('/favicon.svg')} type="image/svg+xml" />
     <link rel="apple-touch-icon" href={url('/apple-touch-icon.png')} />
     <!-- Ховаємо блоки до появи лише коли анімації дозволені -->

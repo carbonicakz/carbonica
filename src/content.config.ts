@@ -11,6 +11,7 @@ const site = defineCollection({
     name: z.string(),
     description: z.string(),
     themeColor: z.string(),
+    verification: z.record(z.string(), z.string()), // коди Google і Яндекса: ім'я мета-тега → код
     nav: z.array(link),
     catalog: z.array(link),
     preloader: z.object({ image: z.string(), alt: z.string() }),

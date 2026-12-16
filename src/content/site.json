@@ -3,6 +3,10 @@
     "name": "CARBONICA",
     "description": "Аксессуары из карбона: чехлы, аксессуары для авто, сумки и багаж, премиум подарки, товары для дома и офиса.",
     "themeColor": "#1d1d1d",
+    "verification": {
+      "google-site-verification": "4e07KpTm_MHuPgU4eozi2jDWJZm-BAzDU8AAHff7nTA",
+      "yandex-verification": "b864c4f5e3da7952"
+    },
     "nav": [
       {
         "label": "Каталог",
