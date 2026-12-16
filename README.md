@@ -29,4 +29,4 @@ npm run build    # статична збірка в dist/
 
 1. Settings → Pages → Source: **GitHub Actions**.
 2. Push у `main` збирає й публікує сайт (`.github/workflows/deploy.yml`). Адреса `*.github.io/<repo>` підставляється сама.
-3. Власний домен (коли будемо відключати Тільду): Settings → Pages → Custom domain → `carbonica.kz`, налаштувати DNS і запустити workflow ще раз. Файл `docs/CNAME.later` — заготовка для `public/CNAME`.
+3. Власний домен (коли будемо відключати Тільду): Settings → Pages → Custom domain → `carbonica.kz`, налаштувати DNS і запустити workflow ще раз. Адреси сайту (SITE, BASE_PATH) workflow бере з цього налаштування сам.
