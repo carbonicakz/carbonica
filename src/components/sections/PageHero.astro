@@ -10,7 +10,8 @@ const { title, heading = title, text, image, imageAlt, imagePosition, fullscreen
 {
   fullscreen && image ? (
     <section class="cover" style={{ '--focus': imagePosition }}>
-      <Media src={image} alt={imageAlt} class="cover__bg" eager />
+      {/* Широке фото обрізається по висоті екрана, тож реальна ширина — висота × пропорції */}
+      <Media src={image} alt={imageAlt} sizes={`max(100vw, ${Math.round((100 * image.width) / image.height)}vh)`} class="cover__bg" eager large />
       <div class="container cover__inner" data-reveal>
         <h1>{heading}</h1>
         {text.map((t) => (

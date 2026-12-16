@@ -8,13 +8,14 @@ interface Props {
   alt: string;
   sizes?: string;
   eager?: boolean;
+  large?: boolean; // фон на весь екран: додає ширини понад 1680
   class?: string;
 }
-const { src, alt, sizes = '100vw', eager = false, class: cls } = Astro.props;
+const { src, alt, sizes = '100vw', eager = false, large = false, class: cls } = Astro.props;
 const widths =
   typeof src === 'string'
     ? []
-    : [...[320, 640, 960, 1280].filter((w) => w < src.width), Math.min(src.width, 1680)];
+    : [...[320, 640, 960, 1280, ...(large ? [1680, 2560, 3840] : [])].filter((w) => w < src.width), large ? src.width : Math.min(src.width, 1680)];
 ---
 
 {
