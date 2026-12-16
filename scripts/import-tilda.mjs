@@ -149,6 +149,9 @@ async function importProduct(url) {
     })),
     oldPath: new URL(url).pathname.split('/').pop(),
   };
+  // Фото, замінені вручну (є hiddenImages), не повертаємо до старих навіть із --force
+  const old = (await exists(file)) && JSON.parse(await readFile(file, 'utf8'));
+  if (old?.hiddenImages) Object.assign(data, { images: old.images, hiddenImages: old.hiddenImages });
   await writeFile(file, JSON.stringify(data, null, 2) + '\n');
   console.log('+', slug, images.length, 'фото');
 }

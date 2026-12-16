@@ -4,6 +4,9 @@
   "order": 3,
   "price": 95000,
   "images": [
+    "../../assets/products/sling-bag-iz-karbon-kozhi/main.jpg"
+  ],
+  "hiddenImages": [
     "../../assets/products/sling-bag-iz-karbon-kozhi/01.jpg"
   ],
   "description": [

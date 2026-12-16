@@ -4,6 +4,9 @@
   "order": 8,
   "price": 95000,
   "images": [
+    "../../assets/products/kartholder/main.jpg"
+  ],
+  "hiddenImages": [
     "../../assets/products/kartholder/01.jpg"
   ],
   "description": [

@@ -4,6 +4,9 @@
   "order": 2,
   "price": 300000,
   "images": [
+    "../../assets/products/ryukzak/main.jpg"
+  ],
+  "hiddenImages": [
     "../../assets/products/ryukzak/01.jpg",
     "../../assets/products/ryukzak/02.jpg",
     "../../assets/products/ryukzak/03.jpg",

@@ -133,6 +133,7 @@ const products = defineCollection({
       price: z.number(),
       sku: z.string().optional(),
       images: z.array(image()).min(1),
+      hiddenImages: z.array(z.string()).optional(), // приховані фото; щоб повернути — перенести в images
       description: z.array(z.object({ title: z.string().optional(), text: z.string().optional() })),
       options: z.array(
         z.object({ name: z.string(), values: z.array(z.object({ value: z.string(), color: z.string().optional() })) }),
