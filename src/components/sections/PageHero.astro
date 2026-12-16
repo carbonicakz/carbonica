@@ -89,7 +89,7 @@ const mobile = imageMobile && (await getImage({ src: imageMobile, widths: [480, 
   }
 
   .cover__logo {
-    width: min(90%, 29rem);
+    width: min(100%, 29rem);
     height: auto;
   }
 
@@ -137,6 +137,10 @@ const mobile = imageMobile && (await getImage({ src: imageMobile, widths: [480, 
       justify-items: start;
       gap: var(--space-xl);
       padding-left: var(--space-lg);
+    }
+
+    .cover__logo {
+      width: clamp(29rem, 58vw, 37.5rem);
     }
 
     .cover__text {
