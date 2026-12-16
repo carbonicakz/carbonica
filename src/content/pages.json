@@ -61,8 +61,8 @@
       "Мы создаём аксессуары, которые невозможно не заметить. Они не просто дополняют стиль — они создают его."
     ],
     "image": "../assets/pages/technology-hero.jpg",
-    "imagePosition": "65% 50%",
-    "fullscreen": true,
+    "imageMobile": "../assets/pages/technology-hero-mobile.jpg",
+    "cover": true,
     "blocksTitle": "Эксклюзивные материалы",
     "blocks": [
       {

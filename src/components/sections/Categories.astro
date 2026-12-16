@@ -32,26 +32,9 @@ const items = (await getCollection('categories')).sort((a, b) => a.data.order - 
     list-style: none;
   }
 
-  /* Остання непарна картка на мобільних — на всю ширину */
-  .grid li:last-child:nth-child(odd) {
-    grid-column: 1 / -1;
-  }
-
-  .grid li:last-child:nth-child(odd) :global(.card) {
-    aspect-ratio: 16 / 9;
-  }
-
   @media (min-width: 40em) {
     .grid {
       grid-template-columns: repeat(3, 1fr);
-    }
-
-    .grid li:last-child:nth-child(odd) {
-      grid-column: auto;
-    }
-
-    .grid li:last-child:nth-child(odd) :global(.card) {
-      aspect-ratio: 3 / 4;
     }
   }
 

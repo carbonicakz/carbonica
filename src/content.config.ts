@@ -110,8 +110,8 @@ const pages = defineCollection({
       text: z.array(z.string()).default([]),
       image: image().optional(),
       imageAlt: z.string().default(''),
-      imagePosition: z.string().default('center'), // що лишити в кадрі на вузьких екранах
-      fullscreen: z.boolean().default(false),
+      imageMobile: image().optional(), // вертикальний кадр для телефонів
+      cover: z.boolean().default(false), // фото на весь блок, поверх — логотип і текст
       blocksTitle: z.string().optional(),
       blocks: z.array(
         z.object({ title: z.string(), text: z.array(z.string()), image: image().optional(), icon: image().optional() }),

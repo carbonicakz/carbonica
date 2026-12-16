@@ -80,14 +80,17 @@ const { title, href, image } = Astro.props;
       transform var(--transition);
   }
 
-  .card:hover :global(.card__img) {
-    transform: scale(1.06);
-  }
+  /* Лише для миші: на телефоні hover «залипає» після тапу */
+  @media (hover: hover) {
+    .card:hover :global(.card__img) {
+      transform: scale(1.06);
+    }
 
-  .card:hover .card__arrow {
-    background: var(--color-text);
-    color: var(--color-bg);
-    transform: rotate(45deg);
+    .card:hover .card__arrow {
+      background: var(--color-text);
+      color: var(--color-bg);
+      transform: rotate(45deg);
+    }
   }
 
   .card:focus-visible {

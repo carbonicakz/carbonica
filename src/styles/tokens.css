@@ -5,6 +5,8 @@
   --color-surface-2: #2e2e31;
   --color-text: #f4f4f4;
   --color-text-muted: #9a9a9a;
+  --color-text-soft: #c6c6c6;
+  --color-shade: rgb(0 0 0 / 0.2);
   --color-light: #ffffff;
   --color-error: #ff8a7a;
   --color-line: #47474a;
@@ -26,6 +28,7 @@
   --fs-base: 1rem;
   --fs-lg: clamp(1.0625rem, 0.95rem + 0.4vw, 1.25rem);
   --fs-card: clamp(1.0625rem, 5.6vw, 1.5625rem);
+  --fs-slogan: clamp(1.6875rem, 1.5rem + 1vw, 2rem);
   --fs-h3: clamp(1.5rem, 1.2rem + 1vw, 2rem);
   --fs-product: clamp(1.75rem, 1.4rem + 1.5vw, 2.5rem);
   --fs-h2: clamp(1.75rem, 1.3rem + 1.6vw, 2.75rem);
