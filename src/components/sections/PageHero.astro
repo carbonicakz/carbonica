@@ -3,7 +3,7 @@ import type { CollectionEntry } from 'astro:content';
 import { getImage } from 'astro:assets';
 import SectionTitle from '../ui/SectionTitle.astro';
 import Media from '../ui/Media.astro';
-import logo from '../../assets/brand/logo-full.svg';
+import logo from '../../assets/brand/logo-text.svg';
 
 type Props = Pick<CollectionEntry<'pages'>['data'], 'title' | 'heading' | 'text' | 'image' | 'imageAlt' | 'imageMobile' | 'cover'>;
 const { title, heading = title, text, image, imageAlt, imageMobile, cover } = Astro.props;
@@ -108,10 +108,12 @@ const mobile = imageMobile && (await getImage({ src: imageMobile, widths: [480, 
     max-width: 39.5rem;
     margin-top: var(--space-sm);
     color: var(--color-text-soft);
+    font-size: var(--fs-lg);
   }
 
   .cover__text p {
     max-width: 27rem;
+    text-wrap: pretty;
   }
 
   @media (min-width: 48em) {
@@ -137,20 +139,26 @@ const mobile = imageMobile && (await getImage({ src: imageMobile, widths: [480, 
       padding-left: var(--space-lg);
     }
 
+    .cover__text {
+      margin-top: 0;
+    }
+
+    .cover__text p {
+      max-width: 33rem;
+    }
+  }
+
+  @media (min-width: 72em) {
+    .cover__text p {
+      max-width: none;
+    }
+
     .cover h1 span {
       display: inline;
     }
 
     .cover h1 span::after {
       content: '. ';
-    }
-
-    .cover__text {
-      margin-top: 0;
-    }
-
-    .cover__text p {
-      max-width: none;
     }
   }
 
