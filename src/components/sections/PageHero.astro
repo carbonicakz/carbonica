@@ -7,14 +7,14 @@ import logo from '../../assets/brand/logo-text.svg';
 
 type Props = Pick<CollectionEntry<'pages'>['data'], 'title' | 'heading' | 'text' | 'image' | 'imageAlt' | 'imageMobile' | 'cover'>;
 const { title, heading = title, text, image, imageAlt, imageMobile, cover } = Astro.props;
-const mobile = imageMobile && (await getImage({ src: imageMobile, widths: [480, 828, imageMobile.width], sizes: 'max(100vw, 27rem)' }));
+const mobile = imageMobile && (await getImage({ src: imageMobile, widths: [480, 828, imageMobile.width], sizes: 'max(100vw, 29rem)' }));
 ---
 
 {
   cover && image ? (
     <section class="cover">
       <picture>
-        {mobile && <source media="(max-width: 47.99em)" srcset={mobile.srcSet.attribute} sizes="max(100vw, 27rem)" />}
+        {mobile && <source media="(max-width: 47.99em)" srcset={mobile.srcSet.attribute} sizes="max(100vw, 29rem)" />}
         {/* Фото ширше за блок (50rem заввишки), тож реальна ширина — висота × пропорції */}
         <Media src={image} alt={imageAlt} sizes={`max(100vw, ${Math.round((50 * image.width) / image.height)}rem)`} class="cover__bg" eager large />
       </picture>
@@ -55,7 +55,7 @@ const mobile = imageMobile && (await getImage({ src: imageMobile, widths: [480, 
   /* Телефони: усе по центру, під текстом — вертикальне фото з телефоном унизу */
   .cover {
     position: relative;
-    min-height: max(68.75rem, 35rem + 111vw);
+    min-height: max(74rem, 39rem + 111vw);
     padding-top: calc(var(--header-h) + var(--space-sm) + var(--space-xl));
     text-align: center;
     isolation: isolate;
