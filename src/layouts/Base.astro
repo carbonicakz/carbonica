@@ -40,6 +40,14 @@ const cover = image && (await getImage({ src: image, width: Math.min(image.width
     <script is:inline>
       if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('js-motion');
     </script>
+    <!-- Прелоадер лише при першому заході за сесію: перевіряємо до відмалювання -->
+    <script is:inline>
+      try {
+        const root = document.documentElement;
+        if (root.classList.contains('is-ready')) sessionStorage.setItem('carbonica:preloaded', '1');
+        else if (sessionStorage.getItem('carbonica:preloaded')) root.classList.add('is-ready', 'is-preloaded');
+      } catch {}
+    </script>
   </head>
   <body data-whatsapp={site.orderWhatsapp} data-currency={site.currency} data-endpoint={site.formsEndpoint}>
     {preloader && <Preloader />}

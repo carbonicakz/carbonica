@@ -31,6 +31,10 @@ const { preloader } = (await getEntry('site', 'main'))!.data;
     pointer-events: none;
   }
 
+  :global(.is-preloaded) .preloader {
+    display: none;
+  }
+
   :global(html:not(.is-ready)) {
     overflow: hidden;
   }
@@ -48,12 +52,15 @@ const { preloader } = (await getEntry('site', 'main'))!.data;
   const NORMAL_DELAY = 1500; // після повного завантаження
   const FALLBACK_DELAY = 3000; // аварійно, якщо щось довго вантажиться
 
-  let done = false;
+  let done = document.documentElement.classList.contains('is-ready'); // уже показували за цю сесію
   const finish = () => {
     if (done) return;
     done = true;
     document.documentElement.classList.add('is-ready');
     document.dispatchEvent(new Event(READY_EVENT));
+    try {
+      sessionStorage.setItem('carbonica:preloaded', '1');
+    } catch {} // приватний режим
   };
 
   if (document.readyState === 'complete') setTimeout(finish, NORMAL_DELAY);
