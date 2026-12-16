@@ -1,12 +1,14 @@
 ---
 import { getEntry } from 'astro:content';
+import { getImage } from 'astro:assets';
 import Base from '../../../layouts/Base.astro';
 import Header from '../../../components/sections/Header.astro';
 import ProductDetails from '../../../components/sections/ProductDetails.astro';
 import ProductGrid from '../../../components/sections/ProductGrid.astro';
 import CustomDesign from '../../../components/sections/CustomDesign.astro';
 import Footer from '../../../components/sections/Footer.astro';
-import { getProducts, oneLine } from '../../../lib/products';
+import JsonLd from '../../../components/ui/JsonLd.astro';
+import { getProducts, oneLine, sentenceCase } from '../../../lib/products';
 
 export async function getStaticPaths() {
   const all = await getProducts();
@@ -23,11 +25,34 @@ export async function getStaticPaths() {
 }
 
 const { product, related } = Astro.props;
-const { ui } = (await getEntry('site', 'main'))!.data;
+const { ui, name } = (await getEntry('site', 'main'))!.data;
 const text = oneLine(product.data.description.map((d) => d.text ?? '').join(' ')).trim();
+const { title, seoDescription, images, variants, price, sku } = product.data;
+const description = seoDescription ?? (text.length > 160 ? text.slice(0, 160).replace(/[\s,.:—–-]+\S*$/, '') + '…' : text);
+
+const prices = variants.length ? variants.map((v) => v.price) : [price];
+const offer = {
+  priceCurrency: 'KZT',
+  availability: 'https://schema.org/MadeToOrder', // усі вироби — під замовлення
+  url: new URL(Astro.url.pathname, Astro.site),
+};
+const photos = await Promise.all(images.slice(0, 5).map((src) => getImage({ src, width: Math.min(src.width, 1200), format: 'jpg' })));
+const jsonLd = {
+  '@type': 'Product',
+  name: sentenceCase(title),
+  description,
+  image: photos.map((p) => new URL(p.src, Astro.site)),
+  brand: { '@type': 'Brand', name },
+  ...(sku && !variants.length && { sku }),
+  offers:
+    new Set(prices).size > 1
+      ? { '@type': 'AggregateOffer', lowPrice: Math.min(...prices), highPrice: Math.max(...prices), offerCount: prices.length, ...offer }
+      : { '@type': 'Offer', price: prices[0], ...offer },
+};
 ---
 
-<Base title={product.data.title} description={text.slice(0, 160) || undefined} image={product.data.images[0]}>
+<Base title={product.data.title} description={description || undefined} image={images[0]}>
+  <JsonLd data={jsonLd} />
   <Header />
   <main>
     <ProductDetails product={product} />

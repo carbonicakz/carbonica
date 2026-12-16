@@ -10,6 +10,7 @@ const site = defineCollection({
   schema: z.object({
     name: z.string(),
     description: z.string(),
+    themeColor: z.string(),
     nav: z.array(link),
     catalog: z.array(link),
     preloader: z.object({ image: z.string(), alt: z.string() }),
@@ -84,6 +85,7 @@ const categories = defineCollection({
   schema: ({ image }) =>
     z.object({
       title: z.string(),
+      description: z.string(), // для пошуковиків
       href: z.string(),
       icon: image(), // у меню каталогу
       image: image(),
@@ -128,6 +130,7 @@ const products = defineCollection({
     z.object({
       title: z.string(),
       note: z.string().optional(),
+      seoDescription: z.string().optional(), // коли початок опису такий самий, як у схожого товару
       category: reference('categories'),
       order: z.number(),
       price: z.number(),

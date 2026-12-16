@@ -7,9 +7,26 @@ import Technology from '../components/sections/Technology.astro';
 import CustomDesign from '../components/sections/CustomDesign.astro';
 import Faq from '../components/sections/Faq.astro';
 import Footer from '../components/sections/Footer.astro';
+import JsonLd from '../components/ui/JsonLd.astro';
+import { getEntry } from 'astro:content';
+import { url } from '../lib/url';
+
+const { name, description, phone, socials } = (await getEntry('site', 'main'))!.data;
+const home = new URL(url('/'), Astro.site);
+const organization = {
+  '@type': 'Organization',
+  name,
+  description,
+  url: home,
+  logo: new URL(url('/icon-512.png'), Astro.site),
+  telephone: phone.href.replace('tel:', ''),
+  sameAs: socials.filter((s) => s.icon === 'instagram').map((s) => s.href),
+};
 ---
 
 <Base preloader>
+  <JsonLd data={organization} />
+  <JsonLd data={{ '@type': 'WebSite', name, url: home, inLanguage: 'ru' }} />
   <Header />
   <main>
     <Hero />

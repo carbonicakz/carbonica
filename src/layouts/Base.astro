@@ -7,6 +7,7 @@ import Preloader from '../components/ui/Preloader.astro';
 import Search from '../components/sections/Search.astro';
 import Cart from '../components/sections/Cart.astro';
 import SuccessModal from '../components/ui/SuccessModal.astro';
+import defaultCover from '../assets/brand/og.jpg';
 import { url } from '../lib/url';
 
 interface Props {
@@ -20,7 +21,7 @@ const site = (await getEntry('site', 'main'))!.data;
 const { preloader = false, noindex = false, image, description = site.description } = Astro.props;
 const title = Astro.props.title ? `${Astro.props.title} – ${site.name}` : `${site.name} — аксессуары из карбона`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const cover = image && (await getImage({ src: image, width: Math.min(image.width, 1200), format: 'jpg' }));
+const cover = await getImage({ src: image ?? defaultCover, width: Math.min((image ?? defaultCover).width, 1200), format: 'jpg' });
 ---
 
 <!doctype html>
@@ -34,8 +35,14 @@ const cover = image && (await getImage({ src: image, width: Math.min(image.width
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    {cover && <meta property="og:image" content={new URL(cover.src, Astro.site)} />}
+    <meta property="og:image" content={new URL(cover.src, Astro.site)} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ru_RU" />
+    <meta property="og:site_name" content={site.name} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content={site.themeColor} />
     <link rel="icon" href={url('/favicon.svg')} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={url('/apple-touch-icon.png')} />
     <!-- Ховаємо блоки до появи лише коли анімації дозволені -->
     <script is:inline>
       if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('js-motion');

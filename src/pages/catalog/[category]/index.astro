@@ -14,7 +14,7 @@ const { category } = Astro.props;
 const products = await getProducts(category.id);
 ---
 
-<Base title={oneLine(category.data.title)} image={products[0]?.data.images[0]}>
+<Base title={oneLine(category.data.title)} description={category.data.description} image={products[0]?.data.images[0]}>
   <Header />
   <main>
     <CategoryHead current={category.id} />
