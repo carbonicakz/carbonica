@@ -105,7 +105,7 @@ const mobile = imageMobile && (await getImage({ src: imageMobile, widths: [480, 
   .cover__text {
     display: grid;
     gap: var(--space-lg);
-    max-width: 39.5rem;
+    max-width: 40.5rem;
     margin-top: var(--space-sm);
     color: var(--color-text-soft);
     font-size: var(--fs-lg);
@@ -152,13 +152,15 @@ const mobile = imageMobile && (await getImage({ src: imageMobile, widths: [480, 
     }
   }
 
-  @media (min-width: 72em) {
+  @media (min-width: 64em) {
     .cover__text p {
       max-width: none;
       text-align: justify;
       text-wrap: wrap;
     }
+  }
 
+  @media (min-width: 72em) {
     .cover h1 span {
       display: inline;
     }
