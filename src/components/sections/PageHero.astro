@@ -155,6 +155,8 @@ const mobile = imageMobile && (await getImage({ src: imageMobile, widths: [480, 
   @media (min-width: 72em) {
     .cover__text p {
       max-width: none;
+      text-align: justify;
+      text-wrap: wrap;
     }
 
     .cover h1 span {
@@ -180,7 +182,10 @@ const mobile = imageMobile && (await getImage({ src: imageMobile, widths: [480, 
   }
 
   .intro__text {
-    max-width: 70ch;
     font-size: var(--fs-lg);
+  }
+
+  .intro__text + .intro__text {
+    margin-top: var(--space-lg);
   }
 </style>

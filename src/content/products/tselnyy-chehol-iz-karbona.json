@@ -1028,6 +1028,7 @@
       "image": 12
     }
   ],
+  "defaultVariant": ["Clearcoat", "18 Pro"],
   "extras": [
     {
       "name": "Выбрать дизайн",

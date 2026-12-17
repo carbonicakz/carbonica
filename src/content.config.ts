@@ -146,6 +146,7 @@ const products = defineCollection({
       variants: z.array(
         z.object({ values: z.array(z.string()), price: z.number(), sku: z.string().optional(), image: z.number() }),
       ),
+      defaultVariant: z.array(z.string()).optional(), // values варіанта, вибраного одразу; його ціна — на картці
       // Платні доповнення (друк, золочення): price додається до ціни
       extras: z.array(z.object({ name: z.string(), values: z.array(z.object({ label: z.string(), price: z.number() })) })),
       oldPath: z.string().optional(), // адреса на старому сайті, з неї йде переадресація

@@ -5,7 +5,7 @@ import Gallery from '../ui/Gallery.astro';
 import Button from '../ui/Button.astro';
 import Breadcrumbs from '../ui/Breadcrumbs.astro';
 import { formatPrice } from '../../lib/price';
-import { oneLine, productPath, sentenceCase, type Product } from '../../lib/products';
+import { defaultVariant, oneLine, productPath, sentenceCase, type Product } from '../../lib/products';
 import { url } from '../../lib/url';
 
 interface Props {
@@ -25,7 +25,7 @@ const textures = new Map(
     }),
   ),
 );
-const first = p.variants[0] ?? { values: [], price: p.price, sku: p.sku, image: 0 };
+const first = defaultVariant(product) ?? { values: [], price: p.price, sku: p.sku, image: 0 };
 const data = {
   id: product.id,
   title: p.title,
