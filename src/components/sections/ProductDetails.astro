@@ -25,15 +25,13 @@ const textures = new Map(
     }),
   ),
 );
-const first = defaultVariant(product) ?? { values: [], price: p.price, sku: p.sku, image: 0 };
+const first = defaultVariant(product) ?? { values: [], price: p.price, image: 0 };
 const data = {
   id: product.id,
   title: p.title,
   href: url(productPath(product)),
   price: p.price,
-  sku: p.sku,
-  skuLabel: ui.product.sku,
-  variants: p.variants,
+  variants: p.variants.map(({ sku, ...v }) => v), // артикули — лише для себе, на сайті не показуємо
   thumbs,
 };
 ---
@@ -53,7 +51,6 @@ const data = {
     <div class="details__info">
       <h1>{p.title}</h1>
       {p.note && <p class="details__muted">{p.note}</p>}
-      <p class="details__muted details__sku" hidden={!first.sku}>{ui.product.sku}: <span data-sku>{first.sku}</span></p>
       <p class="details__price" data-price aria-live="polite">{formatPrice(first.price, currency)}</p>
 
       <form class="details__form">
@@ -139,10 +136,6 @@ const data = {
   h1 {
     font: 600 var(--fs-product) / 1.1 var(--font-heading);
     text-transform: uppercase;
-  }
-
-  .details__sku[hidden] {
-    display: none;
   }
 
   .details__price {
@@ -300,7 +293,7 @@ const data = {
     const values = options().map((o) => o.value);
     const variant = data.variants.length
       ? data.variants.find((v: any) => v.values.every((x: string, i: number) => x === values[i]))
-      : { price: data.price, sku: data.sku, image: 0 };
+      : { price: data.price, image: 0 };
     return variant && { ...variant, price: variant.price + extras().reduce((sum, e) => sum + e.price, 0) };
   }
 
@@ -318,8 +311,6 @@ const data = {
     label.textContent = variant ? button.dataset.add! : button.dataset.none!;
     if (!variant) return;
     root.querySelector('[data-price]')!.textContent = formatPrice(variant.price, document.body.dataset.currency);
-    root.querySelector<HTMLElement>('.details__sku')!.hidden = !variant.sku;
-    root.querySelector('[data-sku]')!.textContent = variant.sku ?? '';
     if (variant.image !== shown) {
       shown = variant.image;
       gallery.dispatchEvent(new CustomEvent('gallery:go', { detail: shown }));
@@ -335,7 +326,7 @@ const data = {
     addItem({
       key: [data.id, ...details].join('|'),
       title: data.title,
-      details: variant.sku ? [...details, `${data.skuLabel}: ${variant.sku}`] : details,
+      details,
       price: variant.price,
       image: data.thumbs[variant.image],
       href: data.href,

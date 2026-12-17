@@ -18,7 +18,9 @@ const isItem = (i: any): i is CartItem =>
 export function getCart(): CartItem[] {
   try {
     const items = JSON.parse(localStorage.getItem(KEY) ?? '[]');
-    return Array.isArray(items) ? items.filter(isItem) : [];
+    if (!Array.isArray(items)) return [];
+    // У кошиках, зібраних раніше, ще лишились артикули
+    return items.filter(isItem).map((i) => ({ ...i, details: i.details.filter((d) => !d.startsWith('Артикул:')) }));
   } catch {
     return [];
   }

@@ -27,7 +27,7 @@ export async function getStaticPaths() {
 const { product, related } = Astro.props;
 const { ui, name } = (await getEntry('site', 'main'))!.data;
 const text = oneLine(product.data.description.map((d) => d.text ?? '').join(' ')).trim();
-const { title, seoDescription, images, variants, price, sku } = product.data;
+const { title, seoDescription, images, variants, price } = product.data;
 const description = seoDescription ?? (text.length > 160 ? text.slice(0, 160).replace(/[\s,.:—–-]+\S*$/, '') + '…' : text);
 
 const prices = variants.length ? variants.map((v) => v.price) : [price];
@@ -43,7 +43,6 @@ const jsonLd = {
   description,
   image: photos.map((p) => new URL(p.src, Astro.site)),
   brand: { '@type': 'Brand', name },
-  ...(sku && !variants.length && { sku }),
   offers:
     new Set(prices).size > 1
       ? { '@type': 'AggregateOffer', lowPrice: Math.min(...prices), highPrice: Math.max(...prices), offerCount: prices.length, ...offer }
