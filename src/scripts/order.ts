@@ -1,4 +1,6 @@
 // Єдине місце, де заявки відправляються: Google Apps Script (apps-script/), а без formsEndpoint — WhatsApp
+import { getToken } from './turnstile';
+
 interface Order {
   type: 'order' | 'custom';
   items?: { title: string; options: string; qty: number; price: number }[];
@@ -33,15 +35,22 @@ export const showSuccess = () => {
   dialog.querySelector<HTMLElement>('[data-ok]')!.focus();
 };
 
+// Коли форму почали заповнювати: надто швидкі заявки скрипт позначає як можливий спам
+const started = new WeakMap<HTMLFormElement, number>();
+document.addEventListener('focusin', (e) => {
+  const form = (e.target as Element).closest('form');
+  if (form && !started.has(form)) started.set(form, Date.now());
+});
+
 /** Відправляє заявку; text — той самий зміст для WhatsApp. true — заявку прийнято, форму очищено */
 export async function submitOrder(form: HTMLFormElement, order: Order, text: string) {
   const { endpoint, whatsapp } = document.body.dataset;
   const link = `https://wa.me/${whatsapp}?text=${encodeURIComponent(text)}`;
   const status = form.querySelector<HTMLElement>('[data-status]')!;
   const fallback = status.querySelector('a')!;
-  const show = (message: 'opened' | 'error') => {
+  const show = (message: 'opened' | 'error' | 'captchaError') => {
     status.querySelector('span')!.textContent = status.dataset[message]!;
-    fallback.hidden = message !== 'error';
+    fallback.hidden = message === 'opened';
     status.hidden = false;
   };
 
@@ -59,9 +68,13 @@ export async function submitOrder(form: HTMLFormElement, order: Order, text: str
   button.disabled = true;
   label.textContent = status.dataset.sending!;
   status.hidden = true;
+  const filledIn = (Date.now() - (started.get(form) ?? Date.now())) / 1000;
   try {
+    const turnstileToken = await getToken(form);
     await post(endpoint, {
       ...order,
+      turnstileToken,
+      filledIn,
       name: field(form, 'name'),
       phone: phone(form),
       contact: field(form, 'contact'),
@@ -74,7 +87,7 @@ export async function submitOrder(form: HTMLFormElement, order: Order, text: str
   } catch (e) {
     console.warn('Заявку не відправлено:', e);
     fallback.href = link;
-    show('error');
+    show((e as Error).message === 'captcha' ? 'captchaError' : 'error');
     return false;
   } finally {
     button.disabled = false;

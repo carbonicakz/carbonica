@@ -70,6 +70,7 @@
       "alt": "Загрузка"
     },
     "orderWhatsapp": "77777696999",
+    "turnstileSiteKey": "0x4AAAAAAG6nsEbb1pml2FA0",
     "formsEndpoint": "https://script.google.com/macros/s/AKfycbzsqPqJrwz8of3HAbYd6EuJJnub5Arr-1LguI5KCa6Mhkum11AN0Ik19e8NQmDy05gX/exec",
     "currency": "₸",
     "ui": {
@@ -123,6 +124,7 @@
         "success": "Спасибо! Мы свяжемся с вами в ближайшее время",
         "ok": "Хорошо",
         "error": "Не удалось отправить заявку. Попробуйте ещё раз или напишите нам:",
+        "captcha": "Не удалось подтвердить, что вы не робот. Попробуйте ещё раз или напишите нам:",
         "fallback": "Написать в WhatsApp"
       },
       "notFound": {

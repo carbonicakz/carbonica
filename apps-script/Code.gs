@@ -4,6 +4,7 @@
  * Script Properties (Налаштування проєкту → Властивості скрипта):
  *   TG_TOKEN   — токен бота від @BotFather
  *   TG_CHAT_ID — chat_id (особистий, групи або каналу; через кому, якщо кілька)
+ *   TURNSTILE_SECRET — секретний ключ Cloudflare Turnstile; поки його немає, заявки приймаються без перевірки
  */
 
 const SHEETS = {
@@ -27,6 +28,8 @@ function doPost(e) {
     const name = clean_(data.name);
     const phone = clean_(data.phone);
     if (!name || !/^\+\d{7,15}$/.test(phone)) return json_({ ok: false, error: 'invalid' });
+
+    if (!isHuman_(data.turnstileToken)) return json_({ ok: false, error: 'captcha' });
 
     const now = new Date();
     let row, text;
@@ -56,6 +59,8 @@ function doPost(e) {
         '<b>Телефон:</b> ' + esc_(phone) +
         (data.message ? '\n\n<b>Пожелания:</b> ' + esc_(clean_(data.message)) : '');
     }
+
+    if (looksLikeSpam_(data)) text = '⚠️ <b>Возможно, спам</b>\n\n' + text;
 
     const lock = LockService.getScriptLock();
     lock.waitLock(10000);
@@ -90,6 +95,28 @@ function parseBody_(e) {
     try { return JSON.parse(e.postData.contents); } catch (_) { /* form-urlencoded */ }
   }
   return (e && e.parameter) || {};
+}
+
+// Перевірка Cloudflare Turnstile: без дійсного токена заявка не приймається
+function isHuman_(token) {
+  const secret = PropertiesService.getScriptProperties().getProperty('TURNSTILE_SECRET');
+  if (!secret) return true;
+  if (!token) return false;
+  const res = UrlFetchApp.fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+    method: 'post',
+    payload: { secret: secret.trim(), response: String(token) },
+    muteHttpExceptions: true,
+  });
+  const result = JSON.parse(res.getContentText());
+  if (!result.success) console.warn('Turnstile: ' + (result['error-codes'] || []).join(', '));
+  return result.success === true;
+}
+
+// Лише позначка в Telegram: шаблон «напишите в макс или ватсап» або форму заповнено швидше ніж за 3 с
+function looksLikeSpam_(data) {
+  const text = clean_(data.message) + ' ' + clean_(data.comment);
+  return /(^|[^а-яё])в\s+(макс|max)([^а-яёa-z]|$)/i.test(text) ||
+    (typeof data.filledIn === 'number' && data.filledIn < 3);
 }
 
 function sheet_(type) {

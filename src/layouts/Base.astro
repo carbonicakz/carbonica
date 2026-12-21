@@ -57,7 +57,7 @@ const cover = await getImage({ src: image ?? defaultCover, width: Math.min((imag
       } catch {}
     </script>
   </head>
-  <body data-whatsapp={site.orderWhatsapp} data-currency={site.currency} data-endpoint={site.formsEndpoint}>
+  <body data-whatsapp={site.orderWhatsapp} data-currency={site.currency} data-endpoint={site.formsEndpoint} data-turnstile={site.turnstileSiteKey}>
     {preloader && <Preloader />}
     <slot />
     <Search />

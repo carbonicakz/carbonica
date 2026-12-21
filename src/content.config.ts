@@ -20,6 +20,7 @@ const site = defineCollection({
     socials: z.array(link.extend({ icon: z.enum(['instagram', 'whatsapp']) })),
     copyright: z.string(),
     orderWhatsapp: z.string().regex(/^\d+$/), // номер, на який ідуть замовлення й заявки
+    turnstileSiteKey: z.string(), // Cloudflare Turnstile, захист форм від ботів; порожньо — без перевірки
     formsEndpoint: z.string().url().or(z.literal('')), // Google Apps Script; порожньо — заявки йдуть у WhatsApp
     currency: z.string(),
     ui: z.object({
